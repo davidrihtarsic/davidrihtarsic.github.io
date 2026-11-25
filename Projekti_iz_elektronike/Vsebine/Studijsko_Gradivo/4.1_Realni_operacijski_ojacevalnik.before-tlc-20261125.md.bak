@@ -1,0 +1,226 @@
+REALNI OPERACIJSKI OJAČEVALNIK
+--------------------------------------------------------------------------------
+
+V podpoglavju 4.0 smo za idealni OO izpeljali ojačanje invertirajočega sistema $-R_2/R_1$. Pri realnem OO ta enačba velja le približno: izhodna napetost ne doseže poljubne vrednosti, OO ni neskončno hiter, vhodni tok ni popolnoma nič in diferenčna napetost med vhodoma ni popolnoma nič. V tem podpoglavju pogledamo, kako velike so te razlike, kako vplivajo na vezje in kako izbiramo med različnimi tipi OO.
+
+Razlike od idealnega OO razložimo na istem invertirajočem ojačevalnem sistemu: razpon izhodne napetosti, hitrost in pasovna širina, vhodni tokovi, zatiranje sofazne napetosti in napetostni premik. Na koncu nekaj tipičnih OO primerjamo v tabeli @tbl:op_amp_values.
+
+### Omejen razpon izhodne napetosti
+
+Izhodna napetost realnega OO ne more doseči napajalne napetosti. Največja izhodna napetost $U_\mathrm{ZN}$ (zgornje nasičenje) je nižja od $U_\mathrm{CC}$, najmanjša $U_\mathrm{SN}$ (spodnje nasičenje) pa višja od $U_\mathrm{EE}$. Razlika je odvisna od tipa OO in bremena. Pri LM741C z napajanjem $\pm15\,\mathrm{V}$ je izhod pri bremenu vsaj $10\,\mathrm{k}\Omega$ omejen približno na $\pm14\,\mathrm{V}$. Pri sistemu z ojačanjem $-10$ in vhodno napetostjo $U_\mathrm{vh}=-1,6\,\mathrm{V}$ bi idealni račun dal $+16\,\mathrm{V}$, realni izhod pa se ustavi pri približno $+14\,\mathrm{V}$. OO je tedaj v nasičenju, povratna vez ne more več nastaviti $U_-\approx U_+$ in enačba za ojačanje invertirajočega sistema ne velja.
+
+Zato tipe OO izbiramo tudi glede na to, kako blizu napajanju seže izhod. LM358 doseže spodnjo napajalno napetost skoraj popolnoma, zato je primeren za krmiljenje močnostnih tranzistorjev. OO, ki jim pravimo rail-to-rail (TLC2272), se napajalni napetosti pri majhnem bremenu približajo na manj kot $0,1\,\mathrm{V}$.
+
+**Simulacija.** Razliko pokažemo na istem invertirajočem sistemu z ojačanjem $-100$ ($R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$), v katerem zamenjamo samo OO (@fig:razpon-shema). Uporabimo LM741, LM358 in TLC2272, ki jih podrobneje predstavimo v razdelku Tipični predstavniki, in napajanje $\pm5\,\mathrm{V}$. Vhodni sinus z amplitudo $100\,\mathrm{mV}$ bi moral dati izhod z amplitudo $10\,\mathrm{V}$, kar je več od napajanja, zato se izhod ustavi (@fig:razpon-sim). Izhod LM741 se ustavi pri $\pm4,0\,\mathrm{V}$, torej približno $1\,\mathrm{V}$ pod napajanjem. Izhod LM358 doseže $+4,0\,\mathrm{V}$ in $-5,0\,\mathrm{V}$, torej negativno napajanje $U_\mathrm{EE}$ skoraj popolnoma. TLC2272 (rail-to-rail) doseže $\pm4,98\,\mathrm{V}$. Projekt: [411_Razpon_izhoda](./circ/4.1_Realni_operacijski_ojacevalnik/411_Razpon_izhoda/411_Razpon_izhoda.kicad_pro).
+
+<!-- KiCAD SHEMA: Trije enaki invertirajoči sistemi (R_1 = 1 kΩ, R_2 = 100 kΩ) z LM741, LM358 in TLC2272, isti sinusni vhod 100 mV, napajanje ±5 V. -->
+![Primerjava razpona izhodne napetosti: isti invertirajoči sistem z LM741, LM358 in TLC2272.](./circ/4.1_Realni_operacijski_ojacevalnik/411_Razpon_izhoda/411_Razpon_izhoda.png){#fig:razpon-shema}
+
+![Izhodna napetost treh sistemov pri sinusnem vhodu, ki bi dal izhod $\pm10\,\mathrm{V}$, in napajanje $\pm5\,\mathrm{V}$.](./circ/4.1_Realni_operacijski_ojacevalnik/411_Razpon_izhoda/411_Razpon_izhoda_rezultat.png){#fig:razpon-sim}
+
+### Hitrost in pasovna širina
+
+Realni OO ne more ojačati poljubno hitrih signalov. Dva podatka omejujeta frekvenco. Produkt ojačanja in pasovne širine (GBW) pove, do katere frekvence sistem z ojačanjem $A_U$ še ojača:
+
+$$
+f_\mathrm{g}=\frac{\mathrm{GBW}}{|A_U|}
+$$ {#eq:gbw}
+
+Hitrost spremembe izhoda (angl. slew rate, SR) pa pove, kako hitro se lahko izhodna napetost največ spreminja. Sinusni signal z amplitudo $\hat{U}$ in frekvenco $f$ ima največjo strmino $2\pi f\hat{U}$, zato je največja frekvenca brez popačenja:
+
+$$
+f_\mathrm{max}=\frac{\mathrm{SR}}{2\pi\hat{U}}
+$$ {#eq:slew}
+
+Zgled: sistem z ojačanjem $-100$. LM741C z $\mathrm{GBW}\approx1\,\mathrm{MHz}$ ima po enačbi @eq:gbw mejno frekvenco $10\,\mathrm{kHz}$, OPA604 z $20\,\mathrm{MHz}$ pa $200\,\mathrm{kHz}$. Pri amplitudi $\hat{U}=5\,\mathrm{V}$ je po enačbi @eq:slew pri LM741C ($\mathrm{SR}=0,5\,\mathrm{V/\mu s}$) $f_\mathrm{max}=0,5\cdot10^6/(2\pi\cdot5)\approx16\,\mathrm{kHz}$, pri OPA604 ($25\,\mathrm{V/\mu s}$) pa približno $0,8\,\mathrm{MHz}$. Uporabna frekvenca je nižja od obeh meja.
+
+**Simulacija.** V istem sistemu z ojačanjem $-100$ primerjamo LM741 z OO, ki imata vhodno stopnjo s tranzistorji JFET (TL081) in FET (OPA604), pri napajanju $\pm15\,\mathrm{V}$ (@fig:hitrost-shema). Najprej vhodno napetost skokovito spremenimo iz $-25\,\mathrm{mV}$ na $+25\,\mathrm{mV}$, izhod pa mora preiti od $+2,5\,\mathrm{V}$ na $-2,5\,\mathrm{V}$. LM741 potrebuje za prehod od $+1,5\,\mathrm{V}$ do $-1,5\,\mathrm{V}$ približno $25\,\mu\mathrm{s}$, TL081 $6,5\,\mu\mathrm{s}$ in OPA604 $2,2\,\mu\mathrm{s}$ (levo na @fig:hitrost-sim). Frekvenčni odziv (desno) pokaže mejno frekvenco, pri kateri ojačanje pade za $3\,\mathrm{dB}$: $10\,\mathrm{kHz}$ pri LM741, $35,5\,\mathrm{kHz}$ pri TL081 in $105,9\,\mathrm{kHz}$ pri OPA604. Pri LM741 se simulirana vrednost ujema z enačbo @eq:gbw ($1\,\mathrm{MHz}/100=10\,\mathrm{kHz}$). Modela TL081 in OPA604 imata produkt GBW ($3,6\,\mathrm{MHz}$ in $10,6\,\mathrm{MHz}$) nekoliko manjši kot podatkovni list. Projekt: [412_Hitrost_in_pasovna_sirina](./circ/4.1_Realni_operacijski_ojacevalnik/412_Hitrost_in_pasovna_sirina/412_Hitrost_in_pasovna_sirina.kicad_pro).
+
+<!-- KiCAD SHEMA: Trije enaki invertirajoči sistemi (R_1 = 1 kΩ, R_2 = 100 kΩ) z LM741, TL081 in OPA604, napajanje ±15 V. -->
+![Primerjava hitrosti: isti invertirajoči sistem z LM741, TL081 in OPA604.](./circ/4.1_Realni_operacijski_ojacevalnik/412_Hitrost_in_pasovna_sirina/412_Hitrost_in_pasovna_sirina.png){#fig:hitrost-shema}
+
+![Odziv na skok vhodne napetosti (levo) in frekvenčni odziv (desno) treh sistemov z ojačanjem $100$.](./circ/4.1_Realni_operacijski_ojacevalnik/412_Hitrost_in_pasovna_sirina/412_Hitrost_in_pasovna_sirina_rezultat.png){#fig:hitrost-sim}
+
+### Vhodni tokovi
+
+Vhodni tok realnega OO ni nič. Vhodni stopnji morata prejeti majhen mirovni tok $I_\mathrm{B}$ (od $1\,\mathrm{pA}$ pri OO s tranzistorji CMOS do več deset nanoamperov pri OO z bipolarnimi tranzistorji). Poleg tega sta vhoda realnega OO med seboj nekoliko neuravnotežena, zato je izhod pri kratko sklenjenih vhodih različen od nič. To neravnovesje opišemo z napetostjo $U_\mathrm{OFF}$ (angl. input offset voltage), imenujemo jo napetostni premik. Napetostni premik obravnavamo v razdelku Napetostni premik, kompenzacijo vhodnih tokov in napetostnega premika pa v nadaljevanju.
+
+**Simulacija.** Vpliv vhodnega toka pokažemo z uporom, ki ga povečujemo. V sistemu z ojačanjem $-1$ in $R_1=R_2=R$ primerjamo LM741 s TL081 in OPA604 (@fig:tokovi-shema). Vhodna napetost je $0\,\mathrm{V}$, zato bi moral biti tudi izhod $0\,\mathrm{V}$. Graf (@fig:tokovi-sim) kaže izhodno napetost v odvisnosti od $R$ na logaritemskih oseh. Pri majhnih $R$ je napaka skoraj stalna: to je napetostni premik, ki se v tem sistemu ojača za $1+R_2/R_1=2$ ($2,1\,\mathrm{mV}$ pri LM741). Pri večjih $R$ začne napaka rasti sorazmerno z $R$, ker vhodni tok teče skozi upora in ustvari napetost približno $I_\mathrm{B}R$. Pri LM741 se to zgodi že pri nekaj deset kiloohmih in napaka doseže $104\,\mathrm{mV}$ pri $1\,\mathrm{M}\Omega$ in približno $1\,\mathrm{V}$ pri $10\,\mathrm{M}\Omega$. Pri TL081 in OPA604 je napaka pri $1\,\mathrm{M}\Omega$ le $0,067\,\mathrm{mV}$ oziroma $0,022\,\mathrm{mV}$ in še pri $10\,\mathrm{M}\Omega$ pod $0,5\,\mathrm{mV}$. Pri majhnih uporih torej vhodni tok ni težava, pri velikih pa ga moramo upoštevati ali izbrati OO z majhnim vhodnim tokom. Upornost spreminjamo s parametrom `Rx` v direktivi `.param`, graf nastane s skripto `413_Vhodni_tokovi_graf.py`. Projekt: [413_Vhodni_tokovi](./circ/4.1_Realni_operacijski_ojacevalnik/413_Vhodni_tokovi/413_Vhodni_tokovi.kicad_pro).
+
+<!-- KiCAD SHEMA: Trije enaki invertirajoči sistemi z R_1 = R_2 = R (parameter Rx) in LM741, TL081, OPA604, vhod 0 V. Analiza .dc nad parametrom Rx. -->
+![Primerjava vhodnih tokov: invertirajoči sistem z $R_1=R_2=R$ in LM741, TL081 ter OPA604.](./circ/4.1_Realni_operacijski_ojacevalnik/413_Vhodni_tokovi/413_Vhodni_tokovi.png){#fig:tokovi-shema}
+
+![Izhodna napetost pri vhodni napetosti $0\,\mathrm{V}$ v odvisnosti od upornosti $R$ (logaritemski osi).](./circ/4.1_Realni_operacijski_ojacevalnik/413_Vhodni_tokovi/413_Vhodni_tokovi_rezultat.png){#fig:tokovi-sim}
+
+### Diferenčno in sofazno ojačanje
+
+Realni OO ne ojača samo razlike vhodnih napetosti, ampak nekoliko tudi njuno povprečje. Da to opišemo, potrebujemo dva pojma. Dve vhodni napetosti $U_+$ in $U_-$ lahko opišemo z dvema vrednostma: diferenčna napetost $U_\mathrm{d}$ je njuna razlika, sofazna napetost $U_\mathrm{sof}$ pa njuno povprečje:
+
+$$
+U_\mathrm{d}=U_+-U_-
+$$ {#eq:diferencna}
+
+$$
+U_\mathrm{sof}=\frac{U_++U_-}{2}
+$$ {#eq:sofazna}
+
+Vzemimo, da je $U_+=2,002\,\mathrm{V}$ in $U_-=1,998\,\mathrm{V}$. Po enačbi @eq:diferencna je $U_\mathrm{d}=4\,\mathrm{mV}$, po enačbi @eq:sofazna pa $U_\mathrm{sof}=2,000\,\mathrm{V}$. Signal, ki ga želimo ojačati, je majhna razlika $4\,\mathrm{mV}$, skupnih $2\,\mathrm{V}$ pa je običajno motnja ali konstantna napetost, ki je ne želimo ojačiti.
+
+Izhodna napetost je vsota obeh prispevkov:
+
+$$
+U_\mathrm{izh}=A_\mathrm{d}\,U_\mathrm{d}+A_\mathrm{sof}\,U_\mathrm{sof}
+$$ {#eq:izhod-oo}
+
+Pri idealnem OO je $A_\mathrm{sof}=0$ in izhod ni odvisen od sofazne napetosti. Pri realnem OO $A_\mathrm{sof}$ ni nič. Razmerje obeh ojačanj imenujemo razmerje zatiranja sofazne napetosti (angl. CMRR), običajno ga izrazimo v decibelih:
+
+$$
+\mathrm{CMRR}=\frac{A_\mathrm{d}}{A_\mathrm{sof}},\qquad
+\mathrm{CMRR}_\mathrm{dB}=20\,\log_{10}\frac{A_\mathrm{d}}{A_\mathrm{sof}}
+$$ {#eq:cmrr}
+
+Večja kot je vrednost CMRR, bolj OO zatre sofazno napetost. Za $90\,\mathrm{dB}$ je razmerje $A_\mathrm{d}/A_\mathrm{sof}\approx3,2\cdot10^{4}$, za $140\,\mathrm{dB}$ pa $10^{7}$.
+
+Poglejmo, kaj to pomeni v praksi. Sistem naj ima diferenčno ojačanje $A_\mathrm{d}=100$, na vhodu pa naj bo diferenčna napetost $U_\mathrm{d}=1\,\mathrm{mV}$ in sofazna napetost $U_\mathrm{sof}=5\,\mathrm{V}$. Koristni del izhoda je $100\cdot1\,\mathrm{mV}=0,1\,\mathrm{V}$. Pri OO z $\mathrm{CMRR}=90\,\mathrm{dB}$ (LM741C) je $A_\mathrm{sof}=100/(3,2\cdot10^{4})=3,2\cdot10^{-3}$ in napaka na izhodu $5\,\mathrm{V}\cdot3,2\cdot10^{-3}=16\,\mathrm{mV}$, kar je kar $16\,\%$ koristnega signala. Pri OO z $\mathrm{CMRR}=140\,\mathrm{dB}$ (OPA177F) je $A_\mathrm{sof}=100/10^{7}=10^{-5}$ in napaka le $50\,\mu\mathrm{V}$, torej $0,05\,\%$. Pri invertirajočem sistemu iz podpoglavja 4.0 je sofazna napetost približno $0\,\mathrm{V}$, zato CMRR tu ni težava. Pomembna postane pri diferenčnih ojačevalnih sistemih v podpoglavju 4.3.
+
+**Simulacija.** Sofazno napetost pokažemo na sledilniku: to je ojačevalni sistem, v katerem je izhod neposredno povezan na invertirajoči vhod, zato mora biti izhod enak vhodu (@fig:sofazna-shema). Vhodna napetost je zdaj sofazna napetost obeh vhodov, diferenčna je skoraj nič. Primerjamo LM741 in OPA177 (napajanje $\pm15\,\mathrm{V}$) ter vhodno napetost spreminjamo od $-10\,\mathrm{V}$ do $+10\,\mathrm{V}$. Ker je ojačanje sledilnika $1$, mora biti izhod enak vhodu. Zato izračun napake vgradimo kar v shemo: napetostno krmiljeni vir (E-vir, ki ima ojačanje $1$) izračuna razliko med izhodom in točno vhodno napetostjo, $U_\mathrm{izh}-U_\mathrm{vh}$, in jo da na vozlišče `Nap` (@fig:sofazna-shema). V simulatorju narišemo signal `V(Nap_LM741)` oziroma `V(Nap_OPA177)` (@fig:sofazna-sim). Na grafu je na x-osi in levi osi vhodna napetost: siva premica je izhod sledilnika, ki vhodu sledi, razlika od vhoda pa je na tem merilu nevidna. Na desni osi je napaka v mikrovoltih. Napaka ima dva dela: stalni del (presek z ordinatno osjo) je napetostni premik, odvisni del pa je posledica sofazne napetosti in ima naklon $1/\mathrm{CMRR}$. Pri LM741 je presek $1,0\,\mathrm{mV}$ (napetostni premik), naklon pa $26,6\,\mu\mathrm{V}$ na volt, torej $\mathrm{CMRR}=1/(26,6\cdot10^{-6})\approx3,8\cdot10^{4}$, kar je $91,5\,\mathrm{dB}$. Napaka se pri spremembi vhoda od $-10\,\mathrm{V}$ do $+10\,\mathrm{V}$ spremeni od $0,73\,\mathrm{mV}$ do $1,27\,\mathrm{mV}$. Pri OPA177 je presek $0,1\,\mu\mathrm{V}$, naklon samo $0,19\,\mu\mathrm{V}$ na volt in $\mathrm{CMRR}\approx134,5\,\mathrm{dB}$, napaka pa se spremeni le za približno $\pm2\,\mu\mathrm{V}$ in je na desni osi videti kot vodoravna črta ob ničli. Projekt: [414_Sofazna_napetost](./circ/4.1_Realni_operacijski_ojacevalnik/414_Sofazna_napetost/414_Sofazna_napetost.kicad_pro).
+
+<!-- KiCAD SHEMA: Dva sledilnika (LM741 in OPA177, napajanje ±15 V) z isto vhodno napetostjo. Napetostno krmiljena vira E (ojačanje 1) izračunata U_izh - U_vh na vozliščih Nap_LM741 in Nap_OPA177. Analiza .dc nad vhodnim virom. -->
+![Primerjava zatiranja sofazne napetosti: sledilnik z LM741 in OPA177.](./circ/4.1_Realni_operacijski_ojacevalnik/414_Sofazna_napetost/414_Sofazna_napetost.png){#fig:sofazna-shema}
+
+![Sledilnik: vhodna napetost na x-osi in levi osi (siva premica je izhod, ki vhodu sledi), napaka izhoda $U_\mathrm{izh}-U_\mathrm{vh}$ obeh OO na desni osi ($\mu\mathrm{V}$).](./circ/4.1_Realni_operacijski_ojacevalnik/414_Sofazna_napetost/414_Sofazna_napetost_rezultat.png){#fig:sofazna-sim}
+
+**Simulacija: oba vhoda skupaj.** Sofazno ojačanje lahko izmerimo tudi neposredno. Oba vhoda OO povežemo skupaj na vir $U_\mathrm{vh}$, izhoda pa ne vežemo nazaj na vhod (@fig:sofazna-odprta-shema). Diferenčna napetost je tako nič, sofazna napetost pa je enaka $U_\mathrm{vh}$, ki jo spreminjamo od $-10\,\mathrm{V}$ do $+10\,\mathrm{V}$. Pri idealnem OO ($A_\mathrm{sof}=0$) bi izhod od $U_\mathrm{vh}$ sploh ne bil odvisen. Pri realnem OO je po enačbi @eq:izhod-oo (ob upoštevanju napetostnega premika) $U_\mathrm{izh}=A_\mathrm{d}\,U_\mathrm{OFF}+A_\mathrm{sof}\,U_\mathrm{sof}$ in izhod opazujemo na grafu (@fig:sofazna-odprta-sim). Pri LM741 je izhod ves čas v pozitivnem nasičenju (približno $+13,9\,\mathrm{V}$), ker se napetostni premik $U_\mathrm{OFF}=1\,\mathrm{mV}$ ojača z $A_\mathrm{d}=2,0\cdot10^{5}$ na $200\,\mathrm{V}$, kar je veliko več od napajanja. Iz nasičenja pride šele pri $U_\mathrm{vh}\approx-31,6\,\mathrm{V}$, torej zunaj merjenega območja. V tem majhnem območju smo izmerili $A_\mathrm{sof}=+6,33$, torej $\mathrm{CMRR}=A_\mathrm{d}/A_\mathrm{sof}=3,2\cdot10^{4}$, kar je $90\,\mathrm{dB}$ in se ujema s podatkovnim listom. Pri OPA177 je napetostni premik zelo majhen ($1\,\mu\mathrm{V}$ pri $A_\mathrm{d}=1,13\cdot10^{7}$ da na izhodu samo $0,69\,\mathrm{V}$), zato je izhod v celotnem območju linearen: $U_\mathrm{izh}\approx0,69\,\mathrm{V}-1,13\,\mathrm{V/V}\cdot U_\mathrm{vh}$. Sofazno ojačanje je torej $A_\mathrm{sof}=-1,13$ in $\mathrm{CMRR}=1,13\cdot10^{7}/1,13=10^{7}$, kar je $140\,\mathrm{dB}$ (kot v podatkovnem listu). Sofazna napetost $10\,\mathrm{V}$ premakne izhod za več kot $10\,\mathrm{V}$, čeprav je diferenčna napetost nič. Primerjajmo: koristni diferenčni signal $1\,\mu\mathrm{V}$ bi izhod premaknil za približno $11\,\mathrm{V}$. Napaka je torej res majhna glede na ojačanje signala, ni pa nič. Pri sledilniku iz prejšnje simulacije smo za OPA177 dobili $134,5\,\mathrm{dB}$: tam na napako sledilnika vpliva tudi končno ojačanje $A_\mathrm{d}$ (izhod je pri vhodu $10\,\mathrm{V}$ blizu nasičenja, kjer je $A_\mathrm{d}$ manjše), zato je meritev z odprto zanko natančnejša. Projekt: [416_Sofazno_ojacanje](./circ/4.1_Realni_operacijski_ojacevalnik/416_Sofazno_ojacanje/416_Sofazno_ojacanje.kicad_pro), graf nastane s skripto `416_Sofazno_ojacanje_graf.py`.
+
+<!-- KiCAD SHEMA: Dva OO (LM741 in OPA177, napajanje ±15 V) z obema vhodoma povezanima skupaj na vir U_vh, brez povratne vezi. Analiza .dc nad virom U_vh od -10 V do +10 V. -->
+![Oba vhoda OO povezana skupaj na $U_\mathrm{vh}$, brez povratne vezi: LM741 in OPA177.](./circ/4.1_Realni_operacijski_ojacevalnik/416_Sofazno_ojacanje/416_Sofazno_ojacanje.png){#fig:sofazna-odprta-shema}
+
+![Izhodna napetost LM741 in OPA177, ko sta oba vhoda povezana skupaj na $U_\mathrm{vh}$ (sofazna napetost od $-10\,\mathrm{V}$ do $+10\,\mathrm{V}$).](./circ/4.1_Realni_operacijski_ojacevalnik/416_Sofazno_ojacanje/416_Sofazno_ojacanje_rezultat.png){#fig:sofazna-odprta-sim}
+
+### Napetostni premik
+
+Napetostni premik $U_\mathrm{OFF}$ lahko ponazorimo tako, da idealnemu OO na neinvertirajoči vhod dodamo majhen zaporedni vir napetosti (@fig:model-premik). Njegov predznak in velikost se od primerka do primerka razlikujeta.
+
+<!-- KiCAD SHEMA: Invertirajoči sistem z idealnim OO in virom U_OFF zaporedno na neinvertirajočem vhodu. -->
+![Model napetostnega premika: idealni OO in vir $U_\mathrm{OFF}$ na neinvertirajočem vhodu.](./circ/4.1_Realni_operacijski_ojacevalnik/402_Invertirajoci_sistem_z_napetostnim_premikom/402_Invertirajoci_sistem_z_napetostnim_premikom.png){#fig:model-premik}
+
+Poglejmo, kaj to povzroči na izhodu. Povratna vez še vedno vzdržuje diferenčno napetost blizu nič, zato je zdaj napetost v sumacijski točki enaka napetosti na neinvertirajočem vhodu, $U_-\approx U_\mathrm{OFF}$. V sumacijski točki velja prvi Kirchhoffov zakon: ker je vhodni tok OO nič, je vsota tokov skozi $R_1$ in $R_2$ enaka nič:
+
+$$
+\frac{U_\mathrm{vh}-U_\mathrm{OFF}}{R_1}+\frac{U_\mathrm{izh}-U_\mathrm{OFF}}{R_2}=0
+$$ {#eq:kz-premik}
+
+Enačbo pomnožimo z $R_2$ in jo rešimo za $U_\mathrm{izh}$:
+
+$$
+U_\mathrm{izh}=-\frac{R_2}{R_1}\,U_\mathrm{vh}+\left(1+\frac{R_2}{R_1}\right)U_\mathrm{OFF}
+$$ {#eq:premik}
+
+Napetostni premik se torej na izhodu ojača za $1+R_2/R_1$, kar je še več od ojačanja signala. To je glavna težava pri velikih ojačanjih in majhnih signalih: pri vhodni napetosti $0\,\mathrm{V}$ ima izhod napetost, ki ni nič, in ta napaka se pri ojačanju ne zmanjša.
+
+Primer: upora $R_1=1\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$ dasta ojačanje $-100$. Vhodni signal $U_\mathrm{vh}=10\,\mathrm{mV}$ bi moral dati izhod $-1\,\mathrm{V}$. Napetostni premik se ojača za $1+100=101$. V tabeli @tbl:izhodni-premik so izhodne napake pri različnih OO, izračunane iz tipičnih vrednosti $U_\mathrm{OFF}$ OO, ki jih podrobneje predstavimo v naslednjem razdelku (tabela @tbl:op_amp_values).
+
+| OO       | $U_\mathrm{OFF}$ | $101\,U_\mathrm{OFF}$ | delež od $1\,\mathrm{V}$ |
+|:---------|:----------------:|:---------------------:|:------------------------:|
+| LM741C   | $2\,\mathrm{mV}$ | $202\,\mathrm{mV}$ | $20\,\%$ |
+| TL081C   | $3\,\mathrm{mV}$ | $303\,\mathrm{mV}$ | $30\,\%$ |
+| LM358    | $3\,\mathrm{mV}$ | $303\,\mathrm{mV}$ | $30\,\%$ |
+| OPA177F  | $10\,\mu\mathrm{V}$ | $1,0\,\mathrm{mV}$ | $0,1\,\%$ |
+| OPA604   | $1\,\mathrm{mV}$ | $101\,\mathrm{mV}$ | $10\,\%$ |
+| TLC2272  | $300\,\mu\mathrm{V}$ | $30\,\mathrm{mV}$ | $3\,\%$ |
+
+Table: Izhodna napetostna napaka zaradi napetostnega premika pri ojačanju $-100$ (tipične vrednosti). {#tbl:izhodni-premik}
+
+Razlike so velike. Pri LM358 in TL081C je napaka na izhodu tretjina koristnega signala, pri OPA177F pa komaj promil. Za ojačanje majhnih enosmernih signalov, na primer iz senzorja temperature, izberemo OO z majhnim napetostnim premikom. Če tak OO ni na voljo ali je predrag, napetostni premik kompenziramo z dodatnimi elementi. Kako to storimo, obravnavamo v nadaljevanju.
+
+**Simulacija.** V invertirajočem sistemu z ojačanjem $-100$ ($R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$) primerjamo idealni OO, LM741, OPA177 in TLC2272 (@fig:premik-shema). Idealni OO je referenca, drugi trije se razlikujejo po tipični vrednosti $U_\mathrm{OFF}$. Vhodno napetost spreminjamo od $-20\,\mathrm{mV}$ do $+20\,\mathrm{mV}$ in opazujemo izhode (@fig:premik-sim). Levi graf kaže izhodno napetost. Pri idealnem OO gre premica skozi koordinatno izhodišče, pri realnih OO je enako strma (ojačanje $-100$), a premaknjena, tako da pri $U_\mathrm{vh}=0$ izhod ni nič. Razlike pa so težko berljive, ker se premice skoraj prekrivajo. Zato v desnem grafu izračunamo napako: od izhoda odštejemo idealni izhod, torej narišemo $U_\mathrm{izh}-(-100\,U_\mathrm{vh})=U_\mathrm{izh}+100\,U_\mathrm{vh}$. Pri vsakem OO je napaka skoraj vodoravna črta, katere višina je izhodni napetostni premik: približno $111\,\mathrm{mV}$ pri LM741, $30\,\mathrm{mV}$ pri TLC2272 in $0,1\,\mathrm{mV}$ pri OPA177 (praktično na črti idealnega OO). Rahel naklon črt pomeni, da je ojačanje zaradi končnega ojačanja OO brez povratne vezi nekoliko manjše od $-100$. Projekt: [415_Napetostni_premik](./circ/4.1_Realni_operacijski_ojacevalnik/415_Napetostni_premik/415_Napetostni_premik.kicad_pro).
+
+<!-- KiCAD SHEMA: Štirje enaki invertirajoči sistemi (R_1 = 1 kΩ, R_2 = 100 kΩ) z idealnim OO, LM741, OPA177 in TLC2272, isti vhod. Analiza .dc nad vhodnim virom. -->
+![Primerjava napetostnega premika: isti invertirajoči sistem z idealnim OO, LM741, OPA177 in TLC2272.](./circ/4.1_Realni_operacijski_ojacevalnik/415_Napetostni_premik/415_Napetostni_premik.png){#fig:premik-shema}
+
+![Izhodna napetost štirih sistemov (levo) in napaka izhoda, torej razlika od idealnega izhoda $-100\,U_\mathrm{vh}$ (desno).](./circ/4.1_Realni_operacijski_ojacevalnik/415_Napetostni_premik/415_Napetostni_premik_rezultat.png){#fig:premik-sim}
+
+Natančne vrednosti izhoda pri $U_\mathrm{vh}=0$ so v tabeli @tbl:primerjava-oo-op. Iz izhoda dobimo napetostni premik z deljenjem z $1+R_2/R_1=101$ (enačba @eq:premik).
+
+| OO         | $U_\mathrm{izh}$ pri $U_\mathrm{vh}=0$ | $U_\mathrm{OFF}$ iz simulacije | $U_\mathrm{OFF}$ iz podatkovnega lista |
+|:-----------|:----------------:|:----------------:|:----------------:|
+| idealni OO | $0\,\mathrm{V}$ | $0\,\mathrm{V}$ | — |
+| LM741      | $111\,\mathrm{mV}$ | $1,10\,\mathrm{mV}$ | $2\,\mathrm{mV}$ |
+| OPA177     | $0,10\,\mathrm{mV}$ | $1,0\,\mu\mathrm{V}$ | $10\,\mu\mathrm{V}$ |
+| TLC2272    | $30,3\,\mathrm{mV}$ | $300\,\mu\mathrm{V}$ | $300\,\mu\mathrm{V}$ |
+
+Table: Izhodna napetost pri $U_\mathrm{vh}=0$ v simulaciji in iz nje izračunan napetostni premik v primerjavi s tipično vrednostjo iz podatkovnega lista. {#tbl:primerjava-oo-op}
+
+Pri istem vezju in z isto vhodno napetostjo dobimo samo z drugim OO izhodne napetosti, ki se razlikujejo za več kot dva velikostna razreda: od $0,1\,\mathrm{mV}$ do $111\,\mathrm{mV}$. Modeli ne ponovijo vedno tipične vrednosti iz podatkovnega lista (pri LM741 in OPA177 je modelirani premik manjši, pri TLC2272 se ujema), zato je simulacija primerna za primerjavo, za načrtovanje pa uporabimo vrednosti iz podatkovnega lista. Modela TL081 in OPA604 v dostopnih knjižnicah napetostnega premika ne ponazarjata (izhoda sta $1,1\,\mathrm{mV}$ in $0,6\,\mathrm{mV}$, podatkovni list pa navaja $3\,\mathrm{mV}$ in $1\,\mathrm{mV}$), zato ju tu nismo uporabili.
+
+### Tipični predstavniki in njihove lastnosti
+
+Spodaj so predstavniki, ki jih uporabljamo v gradivu in pri vajah. Za vsakega je podana povezava na podatkovni list proizvajalca, opis pa poudari njegovo izjemnost ali slabost. Nobenega OO ni mogoče izbrati za vse naloge: izbira je vedno kompromis.
+
+- [LM741C](https://www.ti.com/lit/ds/symlink/lm741.pdf) (Texas Instruments): klasični OO z bipolarnimi tranzistorji, zastarel, a zelo poučen. Slabosti: velik napetostni premik ($2\,\mathrm{mV}$) in mirovni vhodni tok ($80\,\mathrm{nA}$), počasen ($0,5\,\mathrm{V/\mu s}$), izhod ostane za približno $1\,\mathrm{V}$ pod napajanjem, priporočena napajalna napetost je najmanj $\pm10\,\mathrm{V}$, zato ni primeren za nizkonapetostna vezja. Prednost: ima sponki za nastavitev napetostnega premika (območje približno $\pm15\,\mathrm{mV}$), zato je dober za prikaz napak OO in njihove kompenzacije.
+- [TL081C](https://www.ti.com/lit/ds/symlink/tl081.pdf) (Texas Instruments): vhodna stopnja s tranzistorji JFET. Izjemnost: zelo majhen vhodni tok ($65\,\mathrm{pA}$, bipolarni LM741C ima $80\,\mathrm{nA}$), hiter ($20\,\mathrm{V/\mu s}$, $5,25\,\mathrm{MHz}$) z razporedom sponk, ki je enak kot pri LM741, zato ga lahko neposredno zamenja. Slabosti: napetostni premik je podoben kot pri LM741C ($3\,\mathrm{mV}$), vhodni tok pa z ogrevanjem hitro naraste (največ $7\,\mathrm{nA}$ v temperaturnem območju do $70\,^\circ\mathrm{C}$), potrebuje vsaj $4,5\,\mathrm{V}$ napajanja in izhod ostane za približno $1,5\,\mathrm{V}$ pod napajanjem.
+- [LM358](https://www.ti.com/lit/ds/symlink/lm358.pdf) (Texas Instruments): dvojni OO, namenjen enojnemu napajanju od $3\,\mathrm{V}$ do $30\,\mathrm{V}$. Izjemnost: vhodno območje sega do negativnega napajanja (do ničelnega napetostnega potenciala pri enojnem napajanju), izhod pa se negativnemu napajanju približa na nekaj milivoltov, zato je primeren za krmiljenje močnostnih tranzistorjev in merjenje majhnih napetosti pri enojnem napajanju. Slabosti: počasen ($0,3\,\mathrm{V/\mu s}$, $0,7\,\mathrm{MHz}$), napetostni premik ($3\,\mathrm{mV}$) in vhodni tok ($20\,\mathrm{nA}$) sta večja kot pri novejših tipih, pozitivni izhod ostane za približno $2\,\mathrm{V}$ pod napajanjem.
+- [OPA177F](https://www.ti.com/lit/ds/symlink/opa177.pdf) (Texas Instruments): precizni OO. Izjemnost: najmanjši napetostni premik v tabeli ($10\,\mu\mathrm{V}$, njegova temperaturna odvisnost približno $0,1\,\mu\mathrm{V}/^\circ\mathrm{C}$), zelo majhen vhodni tok ($0,5\,\mathrm{nA}$ zaradi notranje kompenzacije) in zelo veliko ojačanje brez povratne vezi (najmanj $134\,\mathrm{dB}$). Slabosti: počasen ($0,3\,\mathrm{V/\mu s}$, $0,6\,\mathrm{MHz}$), potrebuje vsaj $\pm3\,\mathrm{V}$ napajanja in je praviloma dražji od splošnonamenskih OO.
+- [OPA604](https://www.ti.com/lit/ds/symlink/opa604.pdf) (Texas Instruments): hiter OO z vhodno stopnjo FET, zasnovan za zvočne in druge hitre signale. Izjemnosti: zelo hiter ($25\,\mathrm{V/\mu s}$, $20\,\mathrm{MHz}$), zelo majhna popačenost (pri ojačanju $1$ manj kot $0,001\,\%$), majhen vhodni tok ($50\,\mathrm{pA}$) in sposobnost krmiljenja bremena $600\,\Omega$. Slabosti: napetostni premik $1\,\mathrm{mV}$ je za enosmerne signale prevelik, porablja več toka kot LM741C (približno $5\,\mathrm{mA}$ proti $1,7\,\mathrm{mA}$) in potrebuje napajanje vsaj $\pm4,5\,\mathrm{V}$.
+- [TLC2272](https://www.ti.com/lit/ds/symlink/tlc2272.pdf) (Texas Instruments): dvojni OO s tranzistorji CMOS za nizkonapetostna vezja. Izjemnosti: izhod sega skoraj do obeh napajalnih napetosti (rail-to-rail), zelo majhen vhodni tok ($1\,\mathrm{pA}$), majhen šum ($9\,\mathrm{nV}/\sqrt{\mathrm{Hz}}$ pri $1\,\mathrm{kHz}$) in napetostni premik $300\,\mu\mathrm{V}$. Slabosti: dovoljeno je le majhno napajanje (največ $\pm8\,\mathrm{V}$, torej skupaj $16\,\mathrm{V}$), vhodno območje ne sega do pozitivnega napajanja (približno $1\,\mathrm{V}$ pod njim), in hitrost je zmerna ($3,6\,\mathrm{V/\mu s}$).
+
+|                                |         LM741C        |        TL081C        |         LM358         |        OPA177F        |        OPA604        |        TLC2272        |
+|:-------------------------------|:---------------------:|:--------------------:|:---------------------:|:---------------------:|:--------------------:|:---------------------:|
+| $V_\mathrm{S}$                 |         ±18 V         |         40 V         |          30 V         |         ±18 V         |         ±24 V        |          ±8 V         |
+| $V_\mathrm{OM+}-V_\mathrm{CC}$ |          −1 V         |        −1,5 V        |          −2 V         |          −1 V         |         −3 V         |        −0,07 V        |
+| $V_\mathrm{OM-}-V_\mathrm{EE}$ |          +1 V         |        +1,5 V        |         +5 mV         |          +1 V         |         +3 V         |        +0,09 V        |
+| $I_\mathrm{SC}$                |         25 mA         |           —          |         40 mA         |         35 mA         |         40 mA        |           —           |
+| $V_\mathrm{IO,OFF}$                |          2 mV         |         3 mV         |          3 mV         |   10 $\mu\mathrm{V}$  |         1 mV         |  300 $\mu\mathrm{V}$  |
+| $I_\mathrm{IB}$                |         80 nA         |         65 pA        |         20 nA         |         0,5 nA        |         50 pA        |          1 pA         |
+| CMRR                           |         90 dB         |        100 dB        |         80 dB         |         140 dB        |        100 dB        |         80 dB         |
+| SR                             | 0,5 V/$\mu\mathrm{s}$ | 20 V/$\mu\mathrm{s}$ | 0,3 V/$\mu\mathrm{s}$ | 0,3 V/$\mu\mathrm{s}$ | 25 V/$\mu\mathrm{s}$ | 3,6 V/$\mu\mathrm{s}$ |
+| GBW                            |         1 MHz         |       5,25 MHz       |        0,7 MHz        |        0,6 MHz        |        20 MHz        |        2,25 MHz       |
+| tehnologija vhoda              |          BJT          |         JFET         |          BJT          |          BJT          |          FET         |          CMOS         |
+
+Table: Tipične vrednosti operacijskih ojačevalnikov po podatkovnih listih proizvajalca. {#tbl:op_amp_values}
+
+Prvi stolpec tabele @tbl:op_amp_values vsebuje naslednje veličine. Uporabljene so oznake, ki jih najpogosteje najdemo v podatkovnih listih (v oklepaju je angleški naziv); v besedilu in enačbah sicer za napetostni premik in vhodni tok pišemo $U_\mathrm{OFF}$ in $I_\mathrm{B}$:
+
+- **največje napajanje $V_\mathrm{S}$** (*supply voltage*, v razdelku *Absolute Maximum Ratings*): največja napajalna napetost, pri kateri OO še ne poškodujemo. Priporočena delovna napetost je običajno nižja.
+- **$V_\mathrm{OM+}-V_\mathrm{CC}$** (*maximum positive peak output voltage swing*, tudi $V_\mathrm{OH}$): za koliko je največja izhodna napetost nižja od pozitivnega napajanja. Negativna vrednost pomeni, da izhod ostane pod $V_\mathrm{CC}$ ($=U_\mathrm{CC}$).
+- **$V_\mathrm{OM-}-V_\mathrm{EE}$** (*maximum negative peak output voltage swing*, tudi $V_\mathrm{OL}$): za koliko je najmanjša izhodna napetost višja od negativnega napajanja. Pozitivna vrednost pomeni, da izhod ostane nad $V_\mathrm{EE}$ ($=U_\mathrm{EE}$).
+- **$I_\mathrm{SC}$** (*short-circuit output current*, v nekaterih listih $I_\mathrm{OS}$): največji tok, ki ga izhod da ob kratkem stiku z ničelnim napetostnim potencialom. Pozor: $I_\mathrm{OS}$ se v nekaterih listih uporablja za vhodni ofsetni tok.
+- **$V_\mathrm{IO}$** (*input offset voltage*, pri nekaterih proizvajalcih $V_\mathrm{OS}$): napetostni premik $U_\mathrm{OFF}$ iz razdelka Napetostni premik.
+- **$I_\mathrm{IB}$** (*input bias current*, pri nekaterih proizvajalcih $I_\mathrm{B}$): povprečje obeh vhodnih mirovnih tokov, v besedilu $I_\mathrm{B}$.
+- **CMRR** (*common-mode rejection ratio*): razmerje zatiranja sofazne napetosti v dB (enačba @eq:cmrr).
+- **SR** (*slew rate*): hitrost spremembe izhoda, največja strmina izhodne napetosti (enačba @eq:slew).
+- **GBW** (*gain bandwidth product*, v nekaterih listih GBP ali $B_1$): produkt ojačanja in pasovne širine, frekvenca, pri kateri je ojačanje brez povratne vezi enako 1 (enačba @eq:gbw).
+- **tehnologija vhoda**: vrsta tranzistorjev vhodne stopnje (BJT bipolarni, JFET, FET, CMOS), ki določa vhodni tok in šum.
+
+Vrednosti v tabeli @tbl:op_amp_values so tipične pri $25\,^\circ\mathrm{C}$ in napajanju $\pm15\,\mathrm{V}$ (TLC2272: $\pm5\,\mathrm{V}$). Razliki $V_\mathrm{OM+}-V_\mathrm{CC}$ in $V_\mathrm{OM-}-V_\mathrm{EE}$ veljata pri bremenu $10\,\mathrm{k}\Omega$ (OPA177F: $2\,\mathrm{k}\Omega$, OPA604: $600\,\Omega$, TLC2272: tok bremena $0,2\,\mathrm{mA}$ oziroma $0,5\,\mathrm{mA}$), pri LM358 pri enojnem napajanju $30\,\mathrm{V}$. Pri OPA177F so podane vrednosti razreda F. Znak »—« pomeni, da podatkovni list vrednosti za ta tip ne podaja. Podatkovni list LM741C ne podaja produkta GBW, vrednost je ocena iz časa naraščanja $0,3\,\mu\mathrm{s}$ (približno $1\,\mathrm{MHz}$). Za OPA177F je podana pasovna širina pri ojačanju $1$. Natančne vrednosti in pogoje meritev vedno preberemo v podatkovnem listu.
+
+### Praktični preizkus in vprašanja
+
+Vezje invertirajočega ojačevalnega sistema iz podpoglavja 4.0 sestavimo na prototipni ploščici z upori $R_1=1\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$. Najprej priključimo vhod na ničelni napetostni potencial in z multimetrom izmerimo izhodno napetost. Tako dobimo izhodni napetostni premik. Meritev ponovimo z različnimi OO. LM741, TL081, OPA177 in OPA604 so enojni OO v ohišju DIP-8 z enakim razporedom sponk, LM358 in TLC2272 pa sta dvojna OO z drugačnim razporedom, zato preverimo razpored v podatkovnem listu. Nato priključimo vhodno napetost iz potenciometra in preverimo ojačanje $-100$ ter izmerimo, pri kateri vhodni napetosti se izhod ustavi (nasičenje). Napajanje izberemo po priporočilu podatkovnega lista, pri TLC2272 ne presežemo $\pm8\,\mathrm{V}$.
+
+1. Zakaj izhodna napetost realnega OO ne more doseči napajalne napetosti? Kateri OO iz tabele @tbl:op_amp_values se ji najbolj približa?
+2. Kakšna je razlika med diferenčno in sofazno napetostjo? Katero želimo ojačati?
+3. Zakaj se napetostni premik pri večjem ojačanju sistema na izhodu bolj pozna?
+4. Kateri OO iz tabele @tbl:op_amp_values bi izbrali za ojačanje majhne enosmerne napetosti iz senzorja in zakaj?
+5. Sistem z $R_1=10\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$ uporablja OO z napajanjem $\pm15\,\mathrm{V}$, katerega izhod seže do $\pm14\,\mathrm{V}$. Kakšna je izhodna napetost pri $U_\mathrm{vh}=-1,2\,\mathrm{V}$ in pri $U_\mathrm{vh}=-2\,\mathrm{V}$? Pri kateri največji absolutni vrednosti vhodne napetosti sistem še deluje po enačbi za idealno ojačanje?
+6. OO ima $\mathrm{GBW}=2\,\mathrm{MHz}$ in $\mathrm{SR}=0,5\,\mathrm{V/\mu s}$. Sistem ima ojačanje $-40$, amplituda izhodnega signala je $2\,\mathrm{V}$. Izračunajte mejno frekvenco zaradi GBW in največjo frekvenco zaradi hitrosti spremembe izhoda. Katera meja je strožja?
+7. Vhodni napetosti sta $U_+=5,003\,\mathrm{V}$ in $U_-=4,997\,\mathrm{V}$. Izračunajte diferenčno in sofazno napetost.
+8. OO ima $\mathrm{CMRR}=80\,\mathrm{dB}$. Sistem ima diferenčno ojačanje $A_\mathrm{d}=100$, na vhodu pa sta $U_\mathrm{d}=2\,\mathrm{mV}$ in $U_\mathrm{sof}=3\,\mathrm{V}$. Izračunajte sofazno ojačanje, napako na izhodu in jo primerjajte s koristnim delom izhoda.
+9. Invertirajoči sistem ima $R_1=2\,\mathrm{k}\Omega$, $R_2=18\,\mathrm{k}\Omega$ in OO z $U_\mathrm{OFF}=2\,\mathrm{mV}$. Kolikšna je izhodna napetost pri $U_\mathrm{vh}=0\,\mathrm{V}$?
+
+> **Rešitve številčnih nalog 5 do 9**
+>
+> 5. Ojačanje je $-10$. Pri $U_\mathrm{vh}=-1,2\,\mathrm{V}$ je $U_\mathrm{izh}=+12\,\mathrm{V}$, kar je pod mejo $14\,\mathrm{V}$. Pri $U_\mathrm{vh}=-2\,\mathrm{V}$ bi bil idealni izhod $+20\,\mathrm{V}$, realni pa se ustavi pri približno $+14\,\mathrm{V}$ (nasičenje). Največja absolutna vrednost vhodne napetosti je $14\,\mathrm{V}/10=1,4\,\mathrm{V}$.
+> 6. Mejna frekvenca zaradi GBW je $f_\mathrm{g}=2\,\mathrm{MHz}/40=50\,\mathrm{kHz}$. Zaradi hitrosti spremembe izhoda je $f_\mathrm{max}=0,5\cdot10^6\,\mathrm{V/s}/(2\pi\cdot2\,\mathrm{V})\approx39,8\,\mathrm{kHz}\approx40\,\mathrm{kHz}$. Strožja je omejitev zaradi hitrosti spremembe izhoda.
+> 7. $U_\mathrm{d}=5,003\,\mathrm{V}-4,997\,\mathrm{V}=6\,\mathrm{mV}$ in $U_\mathrm{sof}=(5,003\,\mathrm{V}+4,997\,\mathrm{V})/2=5,000\,\mathrm{V}$.
+> 8. $\mathrm{CMRR}=10^{80/20}=10^4$, zato je $A_\mathrm{sof}=100/10^4=0,01$. Napaka na izhodu je $0,01\cdot3\,\mathrm{V}=30\,\mathrm{mV}$. Koristni del izhoda je $100\cdot2\,\mathrm{mV}=0,2\,\mathrm{V}$, napaka je torej $30\,\mathrm{mV}/200\,\mathrm{mV}=15\,\%$ koristnega dela.
+> 9. Faktor ojačanja premika je $1+18\,\mathrm{k}\Omega/2\,\mathrm{k}\Omega=10$. Izhod je $U_\mathrm{izh}=10\cdot2\,\mathrm{mV}=20\,\mathrm{mV}$.
+
+<!--
+REŠITVE (kvalitativna vprašanja 1 do 4)
+
+1. Izhodna stopnja OO potrebuje del napajalne napetosti za svoje tranzistorje, zato izhod ostane nekoliko pod $U_\mathrm{CC}$ in nad $U_\mathrm{EE}$. Najbolj se napajanju približata TLC2272 (rail-to-rail) in pri negativnem napajanju LM358.
+2. Diferenčna napetost je razlika vhodnih napetosti, sofazna pa njuno povprečje. Ojačati želimo diferenčno napetost, sofazna je običajno motnja.
+3. Napetostni premik se ojača z $1+R_2/R_1$, signal pa z $R_2/R_1$. Pri velikem ojačanju je zato napaka na izhodu velika, koristni del izhoda pa se ob majhnem signalu ne poveča toliko, da bi jo prekril.
+4. OPA177F, ker ima najmanjši napetostni premik ($10\,\mu\mathrm{V}$) in majhen vhodni tok, počasnost za enosmerne signale ni težava.
+-->

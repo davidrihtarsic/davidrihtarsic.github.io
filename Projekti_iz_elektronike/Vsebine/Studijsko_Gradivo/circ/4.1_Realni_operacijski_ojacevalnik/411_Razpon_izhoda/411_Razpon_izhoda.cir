@@ -1,0 +1,22 @@
+.title KiCad schematic
+.include "LM358.mod"
+.include "TLC2272.LIB"
+.include "lm741.lib"
+XU1 GND Net-_U1--_ VCC5 VEE5 Uizh_LM741 LM741
+R1 /Uvh Net-_U1--_ 1k
+R2 Net-_U1--_ Uizh_LM741 100k
+V3 GND VEE5 DC 5 
+V2 VCC5 GND DC 5 
+V1 /Uvh GND DC 0 SIN( 0 0.1 1k 0 0 0 ) AC 1  
+R3 /Uvh Net-_U2--_ 1k
+XU2 GND Net-_U2--_ VCC5 VEE5 Uizh_LM358 LM358/NS
+XU3 GND Net-_U3--_ VCC5 VEE5 Uizh_TLC2272 TLC2272
+R6 Net-_U3--_ Uizh_TLC2272 100k
+R5 /Uvh Net-_U3--_ 1k
+R4 Net-_U2--_ Uizh_LM358 100k
+* Zagon: ngspice -b 411_Razpon_izhoda.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+tran 5u 3m
+wrdata t.txt v(Uizh_LM741) v(Uizh_LM358) v(Uizh_TLC2272)
+.endc
+.end

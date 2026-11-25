@@ -1,0 +1,19 @@
+.title KiCad schematic
+.include "OPA177.LIB"
+.include "lm741.lib"
+.include "TLC2272.LIB"
+.options rshunt=1e12
+V1 /Uvh GND DC 0 
+V2 VCC15 GND DC 15 
+V3 GND VEE15 DC 15 
+V4 VCC5 GND DC 5 
+V5 GND VEE5 DC 5 
+XU1 /Uvh /Uvh VCC15 VEE15 Uizh_LM741 LM741
+XU2 /Uvh /Uvh VCC15 VEE15 Uizh_OPA177 OPA177
+XU3 /Uvh /Uvh VCC5 VEE5 Uizh_TLC2272 TLC2272
+* Zagon: ngspice -b 416_Sofazno_ojacanje.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+dc V1 -10 10 0.1
+wrdata d.txt v(Uizh_LM741) v(Uizh_OPA177) v(Uizh_TLC2272)
+.endc
+.end

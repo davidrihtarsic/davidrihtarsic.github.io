@@ -1,0 +1,2 @@
+Texas Instruments
+SUBCKT TLC2272 IN+ IN- VCC VEE OUT Texas:TLC2272 [OpAmp]

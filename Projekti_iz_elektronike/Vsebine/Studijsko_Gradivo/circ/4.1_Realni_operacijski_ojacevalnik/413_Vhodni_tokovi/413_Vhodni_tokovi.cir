@@ -1,0 +1,23 @@
+.title KiCad schematic
+.include "OPA604.LIB"
+.include "TL081.301"
+.include "lm741.lib"
+.param Rx=1Meg
+V3 GND VEE15 DC 15 
+V2 VCC15 GND DC 15 
+R1 /Uvh Net-_U1--_ {Rx}
+XU1 GND Net-_U1--_ VCC15 VEE15 Uizh_LM741 LM741
+R3 /Uvh Net-_U2--_ {Rx}
+V1 /Uvh GND DC 0 
+R2 Net-_U1--_ Uizh_LM741 {Rx}
+XU2 GND Net-_U2--_ VCC15 VEE15 Uizh_TL081 TL081
+R4 Net-_U2--_ Uizh_TL081 {Rx}
+R5 /Uvh Net-_U3--_ {Rx}
+R6 Net-_U3--_ Uizh_OPA604 {Rx}
+XU3 GND Net-_U3--_ VCC15 VEE15 Uizh_OPA604 OPA604
+* Zagon: ngspice -b 413_Vhodni_tokovi.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+op
+print v(Uizh_LM741) v(Uizh_TL081) v(Uizh_OPA604)
+.endc
+.end

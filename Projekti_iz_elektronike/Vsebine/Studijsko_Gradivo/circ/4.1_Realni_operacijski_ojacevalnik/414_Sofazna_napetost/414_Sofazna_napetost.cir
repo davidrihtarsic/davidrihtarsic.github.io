@@ -1,0 +1,16 @@
+.title KiCad schematic
+.include "OPA177.LIB"
+.include "lm741.lib"
+V1 /Uvh GND DC 0 
+V2 VCC15 GND DC 15 
+XU1 /Uvh Uizh_LM741 VCC15 VEE15 Uizh_LM741 LM741
+XU2 /Uvh Uizh_OPA177 VCC15 VEE15 Uizh_OPA177 OPA177
+E2 Nap_OPA177 GND Uizh_OPA177 /Uvh 1
+E1 Nap_LM741 GND Uizh_LM741 /Uvh 1
+V3 GND VEE15 DC 15 
+* Zagon: ngspice -b 414_Sofazna_napetost.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+dc V1 -10 10 0.5
+wrdata d.txt v(Nap_LM741) v(Nap_OPA177)
+.endc
+.end

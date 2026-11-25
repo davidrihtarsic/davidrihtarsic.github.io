@@ -58,14 +58,14 @@ pdfs:
 	done
 
 book:
-	@echo "Compailing all chapters into book... $(TITLE)."
-	@file_name=$$(echo $(TITLE) | sed 's/\ /_/g'); \
-	pandoc [0-9]*.md --to latex -o $$file_name.pdf \
+	@echo "Compiling all chapters into book... $(TITLE)."
+	@file_name=$$(echo "$(TITLE)" | sed 's/ /_/g'); \
+	pandoc [0-9]*.md --to latex -o "$$file_name.pdf" \
 		--from markdown \
 		--pdf-engine=xelatex \
 		--template=skripta.latex \
 		-V lang=sl \
-		-M title=$(TITLE) \
+		-M title="$(TITLE)" \
 		-M subtitle="Študijsko gradivo za študente UL-PeF študijske smeri Tehnika z vezavami. Skripta obravnava osnove elektronskih vezij, analogne in digitalne signale, regulacijske sisteme, mikrokrmilnike ter druga uporabna elektronska vezja." \
 		-M author:"dr. David Rihtaršič" \
 		-M date:"$$(date '+%Y-%B')" \
@@ -82,6 +82,7 @@ book:
 		-V urlcolor=violet \
 		-V caption-justification=centering \
 		--number-sections \
+		--lua-filter=uvod-brez-stevilke.lua \
 		-F pandoc-crossref \
 		--citeproc \
 		--bibliography=./references.bib \

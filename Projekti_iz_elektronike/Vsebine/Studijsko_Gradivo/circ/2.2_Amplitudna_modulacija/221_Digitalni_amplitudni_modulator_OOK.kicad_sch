@@ -2,18 +2,23 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "836d2107-4f28-40df-a4f3-415f0af39390")
-	(paper "A5")
+	(uuid "61968299-8d17-4e4f-bcc0-3354517aed19")
+	(paper "A4")
 	(title_block
 		(title "221_Digitalni_amplitudni_modulator_OOK")
 	)
 	(lib_symbols
-		(symbol "74xGxx:74AHC1G08"
+			(symbol "74xGxx:74AHC1G08"
 			(pin_numbers
 				(hide yes)
 			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -2.54 3.81 0)
+				(at -5.08 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -22,8 +27,8 @@
 					)
 				)
 			)
-			(property "Value" "74AHC1G08"
-				(at 0 -3.81 0)
+			(property "Value" "74LVC1G08"
+				(at 7.62 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -43,7 +48,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -76,7 +81,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT* SG-*"
+			(property "ki_fp_filters" "SOT?23* Texas?R-PDSO-G5?DCK* Texas?R-PDSO-N5?DRL* Texas?X2SON*0.8x0.8mm*P0.48mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -87,12 +92,6 @@
 					)
 				)
 			)
-			(embedded_fonts no)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
 			(symbol "74AHC1G08_0_1"
 				(arc
 					(start 0 5.08)
@@ -213,11 +212,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:VCC"
-			(power global)
+			(symbol "power:VCC"
 			(pin_numbers
 				(hide yes)
 			)
+			(power global)
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -352,11 +351,11 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "power:GND"
-			(power global)
+			(symbol "power:GND"
 			(pin_numbers
 				(hide yes)
 			)
+			(power global)
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -470,25 +469,24 @@
 	)
 	(symbol
 		(lib_id "74xGxx:74AHC1G08")
-		(at 137.16 96.52 0)
+		(at 101.6 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced no)
-		(uuid "0ffaae05-a6b9-48b2-935c-36a1343096d7")
+		(uuid "98787f4a-860a-42e3-b954-87e0e24ccf3d")
 		(property "Reference" "U1"
-			(at 134.62 100.33 0.0000)
+			(at 101.6 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(hide yes)
 			)
 		)
 		(property "Value" "74AHC1G08"
-			(at 137.16 92.71 0.0000)
+			(at 104.14 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -496,64 +494,170 @@
 				(justify left)
 			)
 		)
+		(property "Footprint" ""
+			(at 101.6 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "58695a62-b7bb-4bc6-b11f-a42ed90ebd3e")
+			(uuid "188bc101-0480-46fa-a336-0e4b8814d5f9")
 		)
 		(pin "2"
-			(uuid "7556ce1f-7db0-4722-8dbc-048ae0bc50db")
+			(uuid "ed4b52f5-045e-4a67-9c42-86f9328aff32")
 		)
 		(pin "3"
-			(uuid "db1f1b2d-9417-4c58-8a20-a695631c6255")
+			(uuid "03dfd348-9187-43c0-9afa-3a306e1c3c27")
 		)
 		(pin "4"
-			(uuid "f0c12bdf-9edd-4ad8-a438-4bc7b7c25469")
+			(uuid "66f47410-b9c7-46cc-9827-e9182e5fa056")
 		)
 		(pin "5"
-			(uuid "45664fc6-5d65-4a7f-b252-b032f65eb7cb")
+			(uuid "42dfb23f-0077-4cc0-92b6-4efb854dd8e5")
 		)
 		(instances
 			(project "221_Digitalni_amplitudni_modulator_OOK"
-				(path "/836d2107-4f28-40df-a4f3-415f0af39390"
+				(path "/61968299-8d17-4e4f-bcc0-3354517aed19"
 					(reference "U1")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 86.36 93.98) (xy 76.2 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b06b9e5-54e5-49bb-9b36-17a173db42b7")
+	)
+	(global_label "U_{C}"
+		(shape input)
+		(at 76.2 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e63b12ed-0ddb-46f0-a863-141b0b162e79")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 86.36 99.06) (xy 76.2 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "107fd1d5-53a3-4e1a-8e19-a62435952f6a")
+	)
+	(global_label "D"
+		(shape input)
+		(at 76.2 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "21a6f1cb-68d5-45a0-aaa7-bdd412876fb0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.2 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 114.3 96.52) (xy 124.46 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd764ede-6fed-4ca6-82db-7e59917b6cd6")
+	)
+	(global_label "U_{OOK}"
+		(shape output)
+		(at 124.46 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9cd6ef16-036d-4d75-bad3-4a5417003819")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 124.46 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 137.16 106.68 180)
+		(at 101.6 86.36 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced no)
-		(uuid "8482b11b-d5db-4db8-9765-e21f754a2660")
+		(uuid "85c9d809-963d-4eae-a9a1-ed0d5f3077b5")
 		(property "Reference" "#PWR01"
-			(at 137.16 110.49 180)
+			(at 101.6 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 				(hide yes)
 			)
 		)
 		(property "Value" "VCC"
-			(at 137.16 111.76 0)
+			(at 101.6 82.55 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
+		(property "Footprint" ""
+			(at 101.6 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "afdc4358-9829-4598-be75-62e1b983c82b")
+			(uuid "fb8bf8d6-520e-4d3a-9a1f-d7caaf646f0a")
 		)
 		(instances
 			(project "221_Digitalni_amplitudni_modulator_OOK"
-				(path "/836d2107-4f28-40df-a4f3-415f0af39390"
+				(path "/61968299-8d17-4e4f-bcc0-3354517aed19"
 					(reference "#PWR01")
 					(unit 1)
 				)
@@ -562,103 +666,50 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 137.16 86.36 180)
+		(at 101.6 106.68 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced no)
-		(uuid "e1077e15-f1c8-49c3-94c7-d95397c02939")
+		(uuid "e876e764-4612-48e9-a9e1-daae224590e6")
 		(property "Reference" "#PWR02"
-			(at 137.16 92.71 180)
+			(at 101.6 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 				(hide yes)
 			)
 		)
 		(property "Value" "GND"
-			(at 137.16 81.28 0)
+			(at 101.6 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
+		(property "Footprint" ""
+			(at 101.6 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "7c1a5082-8538-4045-9b21-e7a38a9d520d")
+			(uuid "47cea9a8-7ced-4a5a-943a-44857aea1e86")
 		)
 		(instances
 			(project "221_Digitalni_amplitudni_modulator_OOK"
-				(path "/836d2107-4f28-40df-a4f3-415f0af39390"
+				(path "/61968299-8d17-4e4f-bcc0-3354517aed19"
 					(reference "#PWR02")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 111.76 99.06) (xy 121.92 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9dfa875-15cf-44af-9383-74bf13dee263")
-	)
-	(wire
-		(pts
-			(xy 111.76 93.98) (xy 121.92 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfec6a4f-5eeb-4ea2-a93f-cd04a0d83bdc")
-	)
-	(wire
-		(pts
-			(xy 149.86 96.52) (xy 160.02 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "384c3bee-8413-43ff-9931-298dff90e873")
-	)
-	(label "U_C"
-		(at 111.76 99.06 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1a828629-e98b-44e0-a50d-983f20c04d58")
-	)
-	(label "U_OOK"
-		(at 160.02 96.52 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "cb3f7b33-177e-44e6-8b8e-6093a7ed7621")
-	)
-	(label "D"
-		(at 111.76 93.98 0.0000)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "183f7b52-ad8d-4f96-9380-5b50963c9cb1")
 	)
 	(sheet_instances
 		(path "/"
