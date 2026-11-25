@@ -86,19 +86,24 @@ druge ravni pa so shranjena v samostojnih datotekah.
 
 - [4.0 Napetostni ojačevalniki](./4.0_NAPETOSTNI_OJAČEVALNIKI.md)
   - Idealne lastnosti operacijskih ojačevalnikov
-  - Tipični predstavniki in njihove lastnosti
+  - Invertirajoči ojačevalni sistem
 
-  - [4.1 Kompenzacija mirovnega toka in napetostnega premika](./4.1_Kompenzacija_mirovnega_toka_in_napetostnega_premika.md)
-    - Kompenzacija napetostnega premika
+  - [4.1 Realni operacijski ojačevalnik](./4.1_Realni_operacijski_ojacevalnik.md)
+    - Razpon izhodne napetosti, hitrost in pasovna širina
+    - Vhodni tokovi, sofazno ojačanje in napetostni premik
+    - Tipični predstavniki in njihove lastnosti
+
+  - [4.2 Kompenzacija napetostnega premika in mirovnega toka](./4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka.md)
     - Kompenzacija mirovnega toka
+    - Kompenzacija napetostnega premika
 
-  - [4.2 Digitalno programirljivi ojačevalni sistemi](./4.2_Digitalno_programirljivi_ojačevalni_sistemi.md)
+  - [4.3 Digitalno programirljivi ojačevalni sistemi](./4.3_Digitalno_programirljivi_ojačevalni_sistemi.md)
 
-  - [4.3 Diferencialni ojačevalniki](./4.3_Diferencialni_ojačevalniki.md)
+  - [4.4 Diferencialni ojačevalniki](./4.4_Diferencialni_ojačevalniki.md)
     - Osnovni diferencialni ojačevalnik
     - Instrumentacijski ojačevalnik s tremi operacijskimi ojačevalniki
 
-  - [4.4 Uporabna vezja z operacijskimi ojačevalniki](./4.4_Uporabna_vezja_z_operacijskimi_ojačevalniki.md)
+  - [4.5 Uporabna vezja z operacijskimi ojačevalniki](./4.5_Uporabna_vezja_z_operacijskimi_ojačevalniki.md)
     - Logaritemski ojačevalnik
 
 ## 5. Digitalna elektronika – sekvenčna vezja
