@@ -1,9 +1,0 @@
-* Idealni operacijski ojacevalnik za primerjavo (didakticni model)
-* Neskoncna vhodna upornost, ojacanje 1e9, napetostni premik 0 V.
-* Sponki vcc in vee sta v modelu nepovezani (izhod ni omejen z napajanjem).
-.SUBCKT IDEAL_OO inp inn vcc vee out
-Rin inp inn 1e12
-Rp inp 0 1e12
-Rn inn 0 1e12
-E1 out 0 inp inn 1e9
-.ENDS IDEAL_OO

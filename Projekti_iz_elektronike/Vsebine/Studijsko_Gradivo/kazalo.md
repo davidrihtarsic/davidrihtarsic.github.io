@@ -82,9 +82,9 @@ druge ravni pa so shranjena v samostojnih datotekah.
     - Konstantna in spremenljiva želena vrednost
     - Dinamične lastnosti regulacijskih sistemov
 
-## 4. Napetostni ojačevalniki
+## 4. Operacijski ojačevalniki
 
-- [4.0 Napetostni ojačevalniki](./4.0_NAPETOSTNI_OJAČEVALNIKI.md)
+- [4.0 Operacijski ojačevalniki](./4.0_OPERACIJSKI_OJAČEVALNIKI.md)
   - Idealne lastnosti operacijskih ojačevalnikov
   - Invertirajoči ojačevalni sistem
 
@@ -93,9 +93,10 @@ druge ravni pa so shranjena v samostojnih datotekah.
     - Vhodni tokovi, sofazno ojačanje in napetostni premik
     - Tipični predstavniki in njihove lastnosti
 
-  - [4.2 Kompenzacija napetostnega premika in mirovnega toka](./4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka.md)
+  - [4.2 Kompenzacija mirovnega toka in napetostnega premika](./4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka.md)
+    - Vrstni red kompenzacije
     - Kompenzacija mirovnega toka
-    - Kompenzacija napetostnega premika
+    - Napetostni premik in njegova kompenzacija (offset null, invertirajoči seštevalnik)
 
   - [4.3 Digitalno programirljivi ojačevalni sistemi](./4.3_Digitalno_programirljivi_ojačevalni_sistemi.md)
 
