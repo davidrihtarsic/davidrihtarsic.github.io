@@ -1,0 +1,25 @@
+.title KiCad schematic
+.include "IDEAL_OO.lib"
+.dc V1 -5 5 0.1
+V1 Us GND DC 0 
+R3 Us Net-_U1-+_ 10k
+R1 Us Net-_U1--_ 10k
+XU1 Net-_U1-+_ Net-_U1--_ unconnected-_U1-V+-Pad3_ unconnected-_U1-V--Pad4_ Uo_A IDEAL_OO
+R2 Net-_U1--_ Uo_A 100k
+R4 Net-_U1-+_ GND 100k
+R8 Net-_U2-+_ GND 101k
+R5 Us Net-_U2--_ 10k
+R7 Us Net-_U2-+_ 10k
+XU2 Net-_U2-+_ Net-_U2--_ unconnected-_U2-V+-Pad3_ unconnected-_U2-V--Pad4_ Uo_B IDEAL_OO
+R6 Net-_U2--_ Uo_B 100k
+XU3 Net-_U3-+_ Net-_U3--_ unconnected-_U3-V+-Pad3_ unconnected-_U3-V--Pad4_ Uo_C IDEAL_OO
+R10 Net-_U3--_ Uo_C 99k
+R9 Us Net-_U3--_ 10.1k
+R11 Us Net-_U3-+_ 9.9k
+R12 Net-_U3-+_ GND 101k
+* Run: ngspice -b 442b_Sofazno_ojacanje.cir
+.control
+run
+wrdata d.txt v(Uo_A) v(Uo_B) v(Uo_C)
+.endc
+.end

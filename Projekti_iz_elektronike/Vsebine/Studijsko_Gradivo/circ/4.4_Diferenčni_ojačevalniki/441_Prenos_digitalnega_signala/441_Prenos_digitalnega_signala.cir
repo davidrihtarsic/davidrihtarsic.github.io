@@ -1,0 +1,25 @@
+.title KiCad schematic
+.include "LM358-dual.mod"
+.options rshunt=1e10
+.tran 2u 1m
+V3 Net-_C1-Pad2_ 0 TRNOISE( 1 1u 0 0 0 0 0 ) 
+C2 /SIG+EM Net-_C1-Pad2_ 100n
+C1 /GND+EM Net-_C1-Pad2_ 100n
+R3 0 Net-_XU1A-+_ 470
+R2 /SIG+EM Net-_XU1A-+_ 470
+R1 /GND+EM Net-_XU1A--_ 470
+V4 +9V 0 DC 9 
+XU1 /OUT1 Net-_XU1A--_ Net-_XU1A-+_ -9V unconnected-_XU1B-+-Pad5_ unconnected-_XU1B---Pad6_ unconnected-_XU1-Pad7_ +9V lm358_dual
+R4 Net-_XU1A--_ /OUT1 470
+V5 0 -9V DC 9 
+R5 /SIG /SIG+EM 50
+V2 /SIG 0 PULSE( 0 5 20u 20n 20n 200u 400u ) 
+R8 0 /GND+EM 50
+* Run: ngspice -b 441_Prenos_digitalnega_signala.cir   (.spiceinit sets ngbehavior=ps)
+.control
+setseed 1
+run
+linearize
+wrdata d.txt v(/SIG) v(/SIG+EM) v(/GND+EM) v(/OUT1)
+.endc
+.end

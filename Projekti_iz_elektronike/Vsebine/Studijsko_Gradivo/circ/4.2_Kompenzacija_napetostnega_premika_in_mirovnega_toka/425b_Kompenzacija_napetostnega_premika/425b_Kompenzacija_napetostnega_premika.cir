@@ -1,0 +1,21 @@
+.title Offset compensation with an inverting summing amplifier
+.include "OPA177.LIB"
+.include "lm741.lib"
+V1 /Uvh GND DC 0 
+V2 VCC15 GND DC 15 
+V3 GND VEE15 DC 15 
+V4 /Ukomp GND DC 0 
+XU1 GND sum1 VCC15 VEE15 Uizh_LM741 LM741
+R1 /Uvh sum1 1k
+R3 /Ukomp sum1 1Meg
+R2 sum1 Uizh_LM741 100k
+XU2 GND sum2 VCC15 VEE15 Uizh_OPA177 OPA177
+R4 /Uvh sum2 1k
+R6 /Ukomp sum2 1Meg
+R5 sum2 Uizh_OPA177 100k
+* Zagon: ngspice -b 425b_Kompenzacija_napetostnega_premika.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+dc V4 -2 2 0.05
+wrdata d.txt v(Uizh_LM741) v(Uizh_OPA177)
+.endc
+.end

@@ -1,0 +1,284 @@
+KOMPENZACIJA MIROVNEGA TOKA IN NAPETOSTNEGA PREMIKA
+--------------------------------------------------------------------------------
+
+V podpoglavju 4.1 smo spoznali, da se na izhodu invertirajočega ojačevalnega sistema pri vhodni napetosti $0\,\mathrm{V}$ pojavi napaka. Prispevata jo napetostni premik $U_\mathrm{OFF}$ in vhodni tok $I_\mathrm{B}$, ki teče v vhoda OO.
+
+Takšne napake lahko zmanjšamo z dodatnimi elementi, kar imenujemo kompenzacija. Poglavje je urejeno tako, kot se kompenzacije lotimo v praksi: najprej presodimo, kaj je sploh treba kompenzirati, nato po potrebi zmanjšamo napako zaradi mirovnega toka in šele na koncu izničimo napetostni premik. Kompenzacije preizkusimo v simulaciji.
+
+### Vrstni red kompenzacije
+
+Oba prispevka se na izhodu seštejeta v en sam enosmerni odmik, zato ju z eno meritvijo ne moremo ločiti. V invertirajočem sistemu brez kompenzacije je pri $U_\mathrm{vh}=0$ napaka približno
+
+$$
+U_\mathrm{izh}=\left(1+\frac{R_2}{R_1}\right)U_\mathrm{OFF}+R_2\,I_\mathrm{B}
+$$ {#eq:skupna-napaka}
+
+Prvi člen je napaka zaradi napetostnega premika, drugi pa napaka zaradi mirovnega toka. Preden se lotimo kompenzacije, želimo vedeti, na katero napako moramo biti pozorni. Zato se najprej vprašajmo, **kdaj sta napaki enaki**:
+
+$$
+\left(1+\frac{R_2}{R_1}\right)U_\mathrm{OFF}=R_2\,I_\mathrm{B}
+$$ {#eq:enaki-napaki}
+
+Obe strani delimo z $1+R_2/R_1$. Ker je $R_2/(1+R_2/R_1)=R_1\parallel R_2$, dobimo pogoj $U_\mathrm{OFF}=I_\mathrm{B}\,(R_1\parallel R_2)$. Napaki sta torej enaki, kadar ima vzporedna vezava uporov **mejno upornost**:
+
+$$
+R_\mathrm{m}=R_1\parallel R_2=\frac{U_\mathrm{OFF}}{I_\mathrm{B}}
+$$ {#eq:mejna-upornost}
+
+Mejna upornost je odvisna samo od lastnosti OO, zato jo lahko iz podatkovnega lista izračunamo vnaprej. Nato z njo primerjamo $R_1\parallel R_2$ v svojem vezju. Razmerje med napakama je namreč enako $(R_1\parallel R_2)/R_\mathrm{m}$. Zato ločimo tri primere:
+
+- **$R_1\parallel R_2\ll R_\mathrm{m}$:** pozorni moramo biti predvsem na **napetostni premik**.
+- **$R_1\parallel R_2\approx R_\mathrm{m}$:** upoštevati moramo **obe napaki**.
+- **$R_1\parallel R_2\gg R_\mathrm{m}$:** pozorni moramo biti predvsem na **mirovni tok**.
+
+Predznaka napak sta lahko enaka ali nasprotna, zato se v srednjem primeru napaki seštevata ali pa se delno izničita. Tabela @tbl:mejna-upornost kaže mejne upornosti za tipične vrednosti OO iz podpoglavja 4.1. Dejanske vrednosti posameznega primerka se lahko od tipičnih precej razlikujejo, zato je $R_\mathrm{m}$ le ocena.
+
+| OO | $U_\mathrm{OFF}$ | $I_\mathrm{B}$ | $R_\mathrm{m}$ |
+|:--|--:|--:|--:|
+| LM741C | 2 mV | 80 nA | 25 k$\Omega$ |
+| LM358 | 3 mV | 20 nA | 150 k$\Omega$ |
+| OPA177F | 10 $\mu$V | 0,5 nA | 20 k$\Omega$ |
+| TL081C | 3 mV | 65 pA | 46 M$\Omega$ |
+| OPA604 | 1 mV | 50 pA | 20 M$\Omega$ |
+| TLC2272 | 300 $\mu$V | 1 pA | 300 M$\Omega$ |
+
+Table: Mejna upornost $R_\mathrm{m}=U_\mathrm{OFF}/I_\mathrm{B}$, pri kateri sta prispevka napetostnega premika in mirovnega toka enaka. {#tbl:mejna-upornost}
+
+Za LM741C ($R_\mathrm{m}=25\,\mathrm{k}\Omega$) poglejmo po en zgled za vsak primer:
+
+- **$R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$** ($R_1\parallel R_2\approx1\,\mathrm{k}\Omega$): premik na izhodu prispeva $202\,\mathrm{mV}$, mirovni tok pa le $8\,\mathrm{mV}$. Pomemben je napetostni premik.
+- **$R_1=R_2=50\,\mathrm{k}\Omega$** ($R_1\parallel R_2=25\,\mathrm{k}\Omega=R_\mathrm{m}$): vsaka napaka prispeva $4\,\mathrm{mV}$. Pomembni sta obe.
+- **$R_1=R_2=1\,\mathrm{M}\Omega$** ($R_1\parallel R_2=500\,\mathrm{k}\Omega$): premik prispeva $4\,\mathrm{mV}$, mirovni tok pa $80\,\mathrm{mV}$. Pomemben je mirovni tok.
+
+Na vezju prispevka ločimo s preizkusom: oba upora povečamo za enak faktor, na primer z $1\,\mathrm{k}\Omega$ in $100\,\mathrm{k}\Omega$ na $10\,\mathrm{k}\Omega$ in $1\,\mathrm{M}\Omega$. Ojačanje ostane enako. Del napake, ki se ne spremeni, povzroča napetostni premik, del, ki raste z upornostjo, pa mirovni tok.
+
+Postopek kompenzacije je zato naslednji:
+
+1. **Ali je kompenzacija potrebna?** Pričakovano napako primerjamo z zahtevano natančnostjo. Če nas zanima le izmenični signal, ki ga naprej prenesemo prek kondenzatorja, enosmerni odmik pogosto ni težava, dokler izhod zaradi njega ne gre v nasičenje.
+2. **Izbira uporov in OO.** Najpogosteje je najlažje, da napako zmanjšamo že z manjšimi upori (pri tem pazimo, da je $R_1$ tudi vhodna upornost sistema) ali z OO, ki ima majhna $U_\mathrm{OFF}$ in $I_\mathrm{B}$.
+3. **Mirovni tok.** Če njegov prispevek ni zanemarljiv, dodamo upor $R_\mathrm{k}$. To ima smisel le, če je po podatkovnem listu vhodni ofsetni tok $I_\mathrm{OS}$ veliko manjši od $I_\mathrm{B}$. Pri OO z notranjo kompenzacijo vhodnega toka to pogosto ne velja.
+4. **Napetostni premik in preostanek napake.** Ko se vezje ogreje, vhod priključimo na ničelni napetostni potencial in z nastavljivo kompenzacijo nastavimo izhod na $0\,\mathrm{V}$.
+5. **Preverjanje.** Preverimo, koliko se izhod premakne pri spremembi temperature, in presodimo, ali je to sprejemljivo.
+
+#### Zakaj najprej mirovni tok
+
+- **$R_\mathrm{k}$ spremeni napako na izhodu.** Če bi najprej nastavili potenciometer in nato dodali $R_\mathrm{k}$, nastavitev ne bi več veljala in bi jo morali ponoviti.
+- **$R_\mathrm{k}$ izračunamo, ne nastavljamo.** Njegovo vrednost določata upora v vezju, zato ga izberemo že pri načrtovanju.
+- **Nastavljiva kompenzacija izniči vsoto vsega, kar ostane.** Če jo nastavimo nazadnje, z enim samim potenciometrom odpravimo napetostni premik in preostanek zaradi $I_\mathrm{OS}$, ne da bi morali vedeti, koliko prispeva kateri.
+- **$R_\mathrm{k}$ sledi spremembam vhodnega toka.** Če se zaradi temperature spremenita oba vhodna tokova skupaj, se spremenita tudi obe napetosti, ki ju povzročata, in se še naprej večinoma odštevata. Napetost, ki jo nastavimo s potenciometrom, pa ostane enaka in spremembam ne sledi.
+- **S priključki za nastavitev premika odpravljamo čim manjšo napako.** Namenjeni so premiku samega OO. Če z njimi izničujemo še velike napake od zunaj, vhodno stopnjo bolj porušimo iz ravnovesja, kar lahko poveča temperaturno lezenje.
+
+Pri veliko vezjih z majhnimi upori ali z OO z vhodnimi tranzistorji JFET oziroma MOS tretji korak preprosto preskočimo.
+
+### Kompenzacija mirovnega toka
+
+Tega koraka se lotimo le, če je prispevek mirovnega toka v primerjavi z zahtevano natančnostjo pomemben.
+
+Vhodni tok teče v invertirajoči vhod ($I_\mathrm{B-}$) in v neinvertirajoči vhod ($I_\mathrm{B+}$). Če je neinvertirajoči vhod povezan neposredno z ničelnim napetostnim potencialom, tok $I_\mathrm{B+}$ ne ustvari nobene napetosti, tok $I_\mathrm{B-}$ pa teče prek $R_2$ in na izhodu ustvari napako $I_\mathrm{B-}R_2$. Če med neinvertirajoči vhod in ničelni napetostni potencial vežemo upor $R_\mathrm{k}$, ustvari tok $I_\mathrm{B+}$ na njem napetost $U_+=-I_\mathrm{B+}R_\mathrm{k}$. To napetost povratna vez prenese tudi na invertirajoči vhod in jo ojača, tako da nasprotno napetost ustvarimo že na vhodu.
+
+Izračunajmo napako natančno na vezju na sliki @fig:komp-tok-nacelna. Vhod priključimo na ničelni napetostni potencial, torej $U_\mathrm{vh}=0$. Ker nas zanima le vpliv vhodnih tokov, privzamemo, da je OO sicer idealen in nima napetostnega premika. Puščice kažejo izbrane pozitivne smeri tokov.
+
+<!-- KiCAD SHEMA: Načelna shema invertirajočega sistema z uporom R_k med neinvertirajočim vhodom in GND, U_vh = 0. Označeni tokovi I_1, I_2, I_B-, I_B+ in napetosti U_-, U_+. -->
+![Tokovi in napetosti v invertirajočem sistemu z uporom $R_\mathrm{k}$ pri $U_\mathrm{vh}=0$.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/422a_Mirovni_tok_in_Rk/422a_Mirovni_tok_in_Rk.png){#fig:komp-tok-nacelna}
+
+1. **Neinvertirajoči vhod.** Tok $I_\mathrm{B+}$ teče od ničelnega napetostnega potenciala skozi $R_\mathrm{k}$ v vhod OO. Tok povzroči na uporu napetost, zato je $U_+=-I_\mathrm{B+}R_\mathrm{k}$.
+2. **Invertirajoči vhod.** Zaradi negativne povratne vezave OO nastavi izhod tako, da sta napetosti na vhodih enaki: $U_-=U_+=-I_\mathrm{B+}R_\mathrm{k}$.
+3. **Tokova skozi upora.** Po Ohmovem zakonu teče proti sumacijski točki skozi $R_1$ tok $I_1=(0-U_-)/R_1$, skozi $R_2$ pa tok $I_2=(U_\mathrm{izh}-U_-)/R_2$.
+4. **Sumacijska točka.** Po prvem Kirchhoffovem izreku je vsota tokov, ki v vozlišče pritečeta, enaka toku, ki iz njega odteče v OO: $I_1+I_2=I_\mathrm{B-}$. Ko vstavimo izraza za $I_1$ in $I_2$, dobimo:
+
+$$
+\frac{0-U_-}{R_1}+\frac{U_\mathrm{izh}-U_-}{R_2}=I_\mathrm{B-}
+$$ {#eq:kz-mirovni}
+
+Enačbo pomnožimo z $R_2$ in izrazimo izhodno napetost:
+
+$$
+U_\mathrm{izh}=R_2\,I_\mathrm{B-}+\left(1+\frac{R_2}{R_1}\right)U_-
+$$
+
+Iz tega izraza razberemo, kaj potrebujemo za kompenzacijo. Člen $R_2I_\mathrm{B-}$ je napaka, ki jo povzroči tok v invertirajoči vhod. Drugi člen jo lahko izniči, če je napetost $U_-$ ravno prav negativna. Če zahtevamo $U_\mathrm{izh}=0$, dobimo potrebno napetost:
+
+$$
+U_-=-I_\mathrm{B-}\,(R_1\parallel R_2)
+$$
+
+Ker OO z negativno povratno vezavo poskrbi, da velja $U_-=U_+$, želimo **enako napetost ustvariti na neinvertirajočem vhodu**. To lahko storimo z uporom $R_\mathrm{k}$, na katerem napetost ustvari kar vhodni tok $I_\mathrm{B+}$, zato ne potrebujemo dodatnega vira: $U_+=-I_\mathrm{B+}R_\mathrm{k}$. Ko v zgornji izraz za $U_\mathrm{izh}$ vstavimo $U_-=U_+=-I_\mathrm{B+}R_\mathrm{k}$, dobimo:
+
+$$
+U_\mathrm{izh}=R_2\,I_\mathrm{B-}-\left(1+\frac{R_2}{R_1}\right)R_\mathrm{k}\,I_\mathrm{B+}
+$$ {#eq:izh-mirovni}
+
+Izraz kaže, da lahko člen z $I_\mathrm{B+}$ izniči člen z $I_\mathrm{B-}$. Če izberemo
+
+$$
+R_\mathrm{k}=R_1\parallel R_2=\frac{R_1R_2}{R_1+R_2}
+$$ {#eq:rk}
+
+je $\left(1+R_2/R_1\right)R_\mathrm{k}=R_2$ in enačba @eq:izh-mirovni preide v
+
+$$
+U_\mathrm{izh}=R_2\left(I_\mathrm{B-}-I_\mathrm{B+}\right)=R_2\,I_\mathrm{OS}
+$$ {#eq:ios}
+
+kjer je $I_\mathrm{OS}=I_\mathrm{B-}-I_\mathrm{B+}$ vhodni ofsetni tok, torej razlika obeh vhodnih tokov. Napaka se zato zmanjša z $R_2I_\mathrm{B}$ na $R_2I_\mathrm{OS}$. Ker sta si $I_\mathrm{B+}$ in $I_\mathrm{B-}$ podobna, je $I_\mathrm{OS}$ bistveno manjši od $I_\mathrm{B}$: pri LM741 je tipično $20\,\mathrm{nA}$ proti $80\,\mathrm{nA}$.
+
+Zgled: upora $R_1=10\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$. Po enačbi @eq:rk je $R_\mathrm{k}=10\,\mathrm{k}\Omega\cdot100\,\mathrm{k}\Omega/110\,\mathrm{k}\Omega=9,09\,\mathrm{k}\Omega$, izberemo $9,1\,\mathrm{k}\Omega$ (vrsta E24, 1 %, ohišje 0207). Brez $R_\mathrm{k}$ je napaka $80\,\mathrm{nA}\cdot100\,\mathrm{k}\Omega=8\,\mathrm{mV}$, z njim približno $20\,\mathrm{nA}\cdot100\,\mathrm{k}\Omega=2\,\mathrm{mV}$.
+
+**Simulacija.** Kompenzacijo preizkusimo v sistemu z velikima uporoma $R_1=R_2=1\,\mathrm{M}\Omega$ in OO LM741, kjer je vpliv vhodnega toka velik (@fig:komp-tok-shema). Upor $R_\mathrm{k}$ spreminjamo od $0$ do $2\,\mathrm{M}\Omega$ in opazujemo izhodno napako pri $U_\mathrm{vh}=0$ (@fig:komp-tok-sim). Premica ima pri $R_\mathrm{k}=0$ vrednost $104\,\mathrm{mV}$, to je napaka brez kompenzacije. Pri $R_\mathrm{k}=R_1\parallel R_2=500\,\mathrm{k}\Omega$ pade napaka na $46\,\mathrm{mV}$, torej na manj kot polovico. Popolnoma jo izniči šele $R_\mathrm{k}\approx900\,\mathrm{k}\Omega$. Razlog je v tem, da vhodna toka v modelu LM741 nista enaka: iz naklona premice dobimo $I_\mathrm{B+}\approx58\,\mathrm{nA}$, iz preseka pa $I_\mathrm{B-}\approx102\,\mathrm{nA}$. Njuno povprečje je $80\,\mathrm{nA}$, razlika $I_\mathrm{OS}\approx44\,\mathrm{nA}$ pa je večja od tipične vrednosti v podatkovnem listu ($20\,\mathrm{nA}$). V praksi se $I_\mathrm{OS}$ od primerka do primerka in s temperaturo spreminja, zato se $R_\mathrm{k}=R_1\parallel R_2$ uporablja kot pravilo, popolne ničle pa z njim ne dosežemo. Projekt: [422b_Kompenzacija_mirovnega_toka](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/422b_Kompenzacija_mirovnega_toka/422b_Kompenzacija_mirovnega_toka.kicad_pro).
+
+<!-- KiCAD SHEMA: Invertirajoči sistem z LM741, R_1 = R_2 = 1 MΩ in uporom R_k (parameter Rk, referenca R3) med neinvertirajočim vhodom in GND. Napajanje ±15 V, vhod 0 V. Analiza .dc nad uporom R3. -->
+![Kompenzacija mirovnega toka: upor $R_\mathrm{k}$ med neinvertirajočim vhodom in ničelnim napetostnim potencialom.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/422b_Kompenzacija_mirovnega_toka/422b_Kompenzacija_mirovnega_toka.png){#fig:komp-tok-shema}
+
+![Izhodna napaka LM741 pri $U_\mathrm{vh}=0$ v odvisnosti od upornosti $R_\mathrm{k}$.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/422b_Kompenzacija_mirovnega_toka/422b_Kompenzacija_mirovnega_toka_rezultat.png){#fig:komp-tok-sim}
+
+### Napetostni premik
+
+Spomnimo se: če sta oba vhoda OO na isti napetosti, bi moral biti izhod $0\,\mathrm{V}$, pri realnem OO pa ni. Napetostni premik $U_\mathrm{OFF}$ je tista majhna napetost med vhodoma, ki bi jo morali dodati, da bi bil izhod nič. Ponazorimo ga z virom napetosti, zaporedno vezanim na enega od vhodov (podpoglavje 4.1).
+
+V podpoglavju 4.1 smo z virom $U_\mathrm{OFF}$ na neinvertirajočem vhodu za invertirajoči sistem izpeljali izhodno napetost (vhodni tok OO zanemarimo):
+
+$$
+U_\mathrm{izh}=-\frac{R_2}{R_1}\,U_\mathrm{vh}+\left(1+\frac{R_2}{R_1}\right)U_\mathrm{OFF}
+$$ {#eq:premik-izhod}
+
+Prvi člen je želeni ojačani signal, drugi pa napaka, ki se prišteje ne glede na vhodno napetost. Signal se ojači z $-R_2/R_1$, napetostni premik pa z $1+R_2/R_1$.
+
+Vzrok je v vhodni stopnji OO. Sestavljata jo dve polovici, ena za neinvertirajoči in druga za invertirajoči vhod, ki naj bi bili popolnoma enaki. Pri izdelavi pa tranzistorji in upori v obeh polovicah niso povsem enaki, zato pri enakih vhodnih napetostih skozi polovici ne tečeta povsem enaka tokova. Že napetostna razlika $1\,\mathrm{mV}$ med napetostma baza-emitor dveh sicer enakih tranzistorjev pomeni približno $4\,\%$ razlike med njunima tokovoma. Premik se zato razlikuje od primerka do primerka, tako po velikosti kot po predznaku, spreminja pa se tudi s temperaturo.
+
+Pri $U_\mathrm{vh}=0$ prvi člen enačbe @eq:premik-izhod odpade in na izhodu ostane samo napaka zaradi napetostnega premika:
+
+$$
+U_\mathrm{izh}=\left(1+\frac{R_2}{R_1}\right)U_\mathrm{OFF}
+$$ {#eq:premik-napaka}
+
+Zgled: pri $R_1=1\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$ (ohišje 0207, 1 %) se premik ojača za $101$. Za LM741C podatkovni list navaja tipično $U_\mathrm{OFF}=2\,\mathrm{mV}$ in največ $6\,\mathrm{mV}$, torej je na izhodu tipično $202\,\mathrm{mV}$, v najslabšem primeru pa $606\,\mathrm{mV}$. Premik konkretnega primerka izmerimo tako, da vhod priključimo na ničelni napetostni potencial, izmerimo izhodno napetost in jo delimo s $101$. Pri tem je v rezultatu še majhen prispevek vhodnega toka.
+
+### Kompenzacija s priključki za nastavitev premika
+
+Osnova vhodne stopnje OO je **diferenčni ojačevalnik s tranzistorjema** (@fig:diferencni-par a). Tok vira $I_\mathrm{E}$ se razdeli med obe polovici glede na napetosti na bazah. Če polovici nista povsem enaki, dobimo napetostni premik.
+
+<!-- KiCAD SHEMA: Načelna shema diferenčnega para z NPN tranzistorjema Q_1 (baza U_+) in Q_2 (baza U_-), kolektorska upora R_C1, R_C2 proti U_CC, tokovni vir I_E med emitorjema in U_EE; izhoda U_C1, U_C2; označeni tokovi I_C1, I_C2. b) isto s potenciometrom P med kolektorjema in drsnikom na U_CC. -->
+![Diferenčni ojačevalnik s tranzistorjema: a) osnovno vezje, b) s potenciometrom za nastavitev premika.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/424a_Diferencni_par/424a_Diferencni_par.png){#fig:diferencni-par}
+
+Premik izničimo s potenciometrom (@fig:diferencni-par b), katerega dela sta vzporedno vezana uporoma $R_\mathrm{C1}$ in $R_\mathrm{C2}$. **Drsnik zato vežemo na isti napajalni napetostni potencial kot upora:** na sliki sta vezana proti $U_\mathrm{CC}$, zato je tudi drsnik na $U_\mathrm{CC}$. Če sta upora vezana proti $U_\mathrm{EE}$, kot pri LM741, drsnik vežemo na $U_\mathrm{EE}$.
+
+Nekateri OO imajo za kompenzacijo premika posebna priključka, ki ju v podatkovnih listih najdemo z oznako *offset null* (tudi *offset adjust* ali *balance*). LM741 v ohišju DIP-8 ima ta priključka na sponkah 1 in 5. Povezana sta v vhodno stopnjo: vsaka od obeh polovic ima proti negativnemu napajanju notranji upor približno $1\,\mathrm{k}\Omega$, in sponki sta priključeni na ta upora.
+
+Med sponki 1 in 5 priključimo potenciometer $P=10\,\mathrm{k}\Omega$, njegov drsnik pa na $U_\mathrm{EE}$. Drsnik potenciometer razdeli na dva dela: upor $R_\mathrm{P1}$ med sponko 1 in drsnikom ter upor $R_\mathrm{P2}=P-R_\mathrm{P1}$ med sponko 5 in drsnikom (@fig:offset-null-shema). Vsak od njiju je vezan vzporedno enemu od notranjih uporov, zato sta skupni upornosti
+
+$$
+R_1'=1\,\mathrm{k}\Omega\parallel R_\mathrm{P1},\qquad R_5'=1\,\mathrm{k}\Omega\parallel(P-R_\mathrm{P1})
+$$ {#eq:offset-null}
+
+Ko je drsnik na sredini ($R_\mathrm{P1}=R_\mathrm{P2}=5\,\mathrm{k}\Omega$), sta skupni upornosti enaki ($833\,\Omega$) in polovici vhodne stopnje ostaneta takšni, kot sta. Ko drsnik premaknemo, se ena upornost zmanjša, druga pa poveča. S tem namerno povzročimo neravnovesje med polovicama, in to nasprotno tistemu, ki ga je ustvarila izdelava. Za občutek o velikosti: v skrajni legi drsnika je razlika upornosti približno $900\,\Omega$, skozi vsako polovico teče približno $10\,\mu\mathrm{A}$, zato je napravljeno neravnovesje velikostnega reda $2\cdot10\,\mu\mathrm{A}\cdot900\,\Omega=18\,\mathrm{mV}$, preračunano na vhod. Podatkovni list LM741 navaja nastavitveno območje približno $\pm15\,\mathrm{mV}$, kar je dovolj tudi za primerek z največjim premikom.
+
+Če smo v vezju uporabili upor $R_\mathrm{k}$, ga pustimo v vezju. Premik nastavimo v treh korakih:
+
+1. Vhod sistema priključimo na ničelni napetostni potencial.
+2. Izmerimo izhodno napetost.
+3. Potenciometer (npr. večobratni trimer Bourns 3296W, $10\,\mathrm{k}\Omega$, THT) vrtimo, dokler izhod ni čim bližje $0\,\mathrm{V}$.
+
+**Kam priključimo drsnik potenciometra?** Priključki za nastavitev premika niso pri vseh OO enaki. Kam priključimo drsnik, je odvisno od zgradbe vhodne stopnje. Vsak del potenciometra mora biti namreč **vezan vzporedno** enemu od uporov v obeh polovicah diferenčne vhodne stopnje, zato drsnik priključimo na isti napajalni napetostni potencial, na katerega sta vezana ta upora:
+
+- **Upora sta vezana proti $U_\mathrm{CC}$:** tudi drsnik priključimo na $U_\mathrm{CC}$. Tak primer je OPA177 s potenciometrom $20\,\mathrm{k}\Omega$ med sponkama 1 in 8 ter nastavitvenim območjem približno $\pm3\,\mathrm{mV}$. Notranjo vezavo kaže poenostavljena shema na prvi strani [podatkovnega lista OPA177](https://www.ti.com/lit/ds/symlink/opa177.pdf), vezavo potenciometra pa slika 7-1 v istem listu.
+- **Upora sta vezana proti $U_\mathrm{EE}$:** tudi drsnik priključimo na $U_\mathrm{EE}$. Tak primer je LM741 s potenciometrom $10\,\mathrm{k}\Omega$ med sponkama 1 in 5. Upora $1\,\mathrm{k}\Omega$ proti $U_\mathrm{EE}$ sta vidna v notranji shemi (poglavje 7.2) [podatkovnega lista LM741](https://www.ti.com/lit/ds/symlink/lm741.pdf).
+
+Če drsnik priključimo na napačen napajalni napetostni potencial, dela potenciometra nista vzporedno z notranjima uporoma. Nastavitev zato ne deluje, OO pa lahko tudi poškodujemo. Pred vezavo vedno preverimo podatkovni list. LM358 in TLC2272 priključkov za nastavitev premika sploh nimata.
+
+**Simulacija.** Za to simulacijo potrebujemo model, ki ima tudi sponki 1 in 5. Makromodel LM741, ki smo ga uporabili v podpoglavju 4.1, ima samo pet priključkov, zato uporabimo tranzistorski model µA741 (datoteka `LM741_TR.lib` v mapi projekta, potrebuje združljivost PSpice in LTspice). V njem je vhodna stopnja z obema notranjima uporoma sestavljena iz posameznih tranzistorjev, zato priključka za nastavitev premika delujeta tako kot v pravem vezju. Sistem z ojačanjem $-100$ ($R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$) napajamo s $\pm15\,\mathrm{V}$ in imamo $U_\mathrm{vh}=0$. Potenciometer v shemi ponazorimo z uporoma $R_\mathrm{P1}$ in $R_\mathrm{P2}$, katerih vrednosti določata vrstici `.param R_P1=5k` in `.param R_P2={10k-R_P1}`. Spreminjamo samo $R_\mathrm{P1}$, $R_\mathrm{P2}$ pa se izračuna sam, tako da je vsota vedno $10\,\mathrm{k}\Omega$, kot pri premikanju drsnika. Upornost $R_\mathrm{P1}$ spreminjamo od $10\,\Omega$ do $9990\,\Omega$ (skrajnih vrednosti $0\,\Omega$ se v simulaciji izognemo) in opazujemo izhodno napetost (@fig:offset-null-sim).
+
+Pri drsniku na sredini je izhod $42\,\mathrm{mV}$, kar ustreza premiku modela približno $0,41\,\mathrm{mV}$. Ta je manjši od tipične vrednosti iz podatkovnega lista in tudi od premika makromodela iz podpoglavja 4.1 ($1,1\,\mathrm{mV}$), ker so tranzistorji v modelu popolnoma enaki in ostane le premik, ki ga povzroči sama vezava. S spreminjanjem $R_\mathrm{P1}$ lahko izhod nastavimo od $-1,43\,\mathrm{V}$ do $+1,51\,\mathrm{V}$, preračunano na vhod od $-14,1\,\mathrm{mV}$ do $+15,0\,\mathrm{mV}$, kar se ujema s podatkovnim listom. Izhod je nič pri $R_\mathrm{P1}\approx4,49\,\mathrm{k}\Omega$ ($R_\mathrm{P2}\approx5,51\,\mathrm{k}\Omega$).
+
+Krivulja ni premica. Okoli sredine je nastavitev fina (okoli $8\,\mathrm{mV}$ na izhodu za spremembo $R_\mathrm{P1}$ za $100\,\Omega$), proti skrajnima legama pa vedno bolj groba, ker je del potenciometra vzporedno z notranjim uporom. Premik, ki ga je treba izničiti, je običajno majhen, zato nastavljamo v finem delu krivulje. Večobratni trimer nastavitev še olajša.
+
+V KiCadu drsnik premaknemo tako, da v shemi spremenimo vrednost v vrstici `.param R_P1` in ponovimo analizo `.op`. Graf nastane s skripto `424b_Kompenzacija_offset_null_graf.py`. Projekt: [424b_Kompenzacija_offset_null](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/424b_Kompenzacija_offset_null/424b_Kompenzacija_offset_null.kicad_pro).
+
+<!-- KiCAD SHEMA: Invertirajoči sistem z ojačanjem -100 (R_1 = 1 kΩ, R_2 = 100 kΩ) z LM741 (sponke 1 do 7), neinvertirajoči vhod na GND. Potenciometer ponazorjen z uporoma {R_P1} (sponka 1) in {R_P2} (sponka 5) proti VEE; .param R_P1=5k, .param R_P2={10k-R_P1}. Napajanje ±15 V, vhod 0 V. -->
+![Kompenzacija napetostnega premika OO LM741: potenciometer $10\,\mathrm{k}\Omega$ med sponkama 1 in 5 z drsnikom na negativnem napajanju je ponazorjen z uporoma $R_\mathrm{P1}$ in $R_\mathrm{P2}$.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/424b_Kompenzacija_offset_null/424b_Kompenzacija_offset_null.png){#fig:offset-null-shema}
+
+![Izhodna napetost pri $U_\mathrm{vh}=0$ v odvisnosti od upornosti $R_\mathrm{P1}$; desna os kaže vrednost, preračunano na vhod.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/424b_Kompenzacija_offset_null/424b_Kompenzacija_offset_null_rezultat.png){#fig:offset-null-sim}
+
+### Kompenzacija z invertirajočim seštevalnikom
+
+Kadar OO nima priključkov za nastavitev premika, napako izničimo z dodatno nastavljivo napetostjo $U_\mathrm{komp}$. Najpreprosteje jo dodamo tako, da invertirajoči ojačevalni sistem dopolnimo v **invertirajoči seštevalnik**: v sumacijsko točko pripeljemo poleg vhodne napetosti še $U_\mathrm{komp}$ prek upora $R_3$. Neinvertirajoči vhod ostane na ničelnem napetostnem potencialu oziroma je z njim povezan prek upora $R_\mathrm{k}$, če kompenziramo tudi mirovni tok. Pri seštevalniku je tedaj $R_\mathrm{k}=R_1\parallel R_2\parallel R_3$, kar je pri $R_3\gg R_1$ praktično enako $R_1\parallel R_2$. Ta način deluje pri vsakem OO. Obe izvedbi kaže slika @fig:sestevalnik-nacelna: a) brez upora $R_\mathrm{k}$ in b) z njim. V izpeljavi in simulaciji upora $R_\mathrm{k}$ ni (slika @fig:sestevalnik-nacelna a).
+
+<!-- KiCAD SHEMA: Dve načelni shemi invertirajočega seštevalnika (U_vh prek R_1, U_komp prek R_3, R_2 v povratni vezi): a) neinvertirajoči vhod na GND, b) prek R_k na GND. Označeni tokovi I_1, I_2, I_3, v b) še I_B- in I_B+. -->
+![Invertirajoči seštevalnik za kompenzacijo: a) brez upora $R_\mathrm{k}$, b) z uporom $R_\mathrm{k}$.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/425a_Sestevalnik_brez_in_z_Rk/425a_Sestevalnik_brez_in_z_Rk.png){#fig:sestevalnik-nacelna}
+
+Pri idealnem OO je sumacijska točka na navideznem ničelnem napetostnem potencialu. Skozi $R_1$ in $R_3$ zato tečeta toka $U_\mathrm{vh}/R_1$ in $U_\mathrm{komp}/R_3$, ki drug na drugega ne vplivata. Oba stečeta naprej skozi $R_2$, zato se na izhodu prispevka seštejeta:
+
+$$
+U_\mathrm{izh}=-\left(\frac{R_2}{R_1}\,U_\mathrm{vh}+\frac{R_2}{R_3}\,U_\mathrm{komp}\right)
+$$ {#eq:sestevalnik}
+
+Vsak vhod ima svoje ojačanje, ki ga določa njegov upor. Z dodanim vhodom se zato ojačanje signala ne spremeni.
+
+Pri realnem OO je zaradi napetostnega premika napetost v sumacijski točki $U_-\approx U_\mathrm{OFF}$. Prvi Kirchhoffov izrek za sumacijsko točko (vhodni tok OO zanemarimo) pravi, da je $I_1+I_2+I_3=0$ (slika @fig:sestevalnik-nacelna a), oziroma
+
+$$
+\frac{U_\mathrm{vh}-U_\mathrm{OFF}}{R_1}+\frac{U_\mathrm{komp}-U_\mathrm{OFF}}{R_3}+\frac{U_\mathrm{izh}-U_\mathrm{OFF}}{R_2}=0
+$$ {#eq:kz-sestevalnik}
+
+in od tod
+
+$$
+U_\mathrm{izh}=-\frac{R_2}{R_1}\,U_\mathrm{vh}-\frac{R_2}{R_3}\,U_\mathrm{komp}+\left(1+\frac{R_2}{R_1}+\frac{R_2}{R_3}\right)U_\mathrm{OFF}
+$$ {#eq:kompenzacija-premik}
+
+Prvi člen je želeni signal, drugi kompenzacija, tretji pa napaka zaradi premika. Pri $U_\mathrm{vh}=0$ se druga dva izničita, če nastavimo
+
+$$
+U_\mathrm{komp}=\left(1+\frac{R_3}{R_2}+\frac{R_3}{R_1}\right)U_\mathrm{OFF}
+$$ {#eq:ukomp}
+
+Zgled: pri $R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$ in $R_3=1\,\mathrm{M}\Omega$ (vsi ohišje 0207, 1 %) je $U_\mathrm{komp}=(1+10+1000)\,U_\mathrm{OFF}=1011\,U_\mathrm{OFF}$. Za $U_\mathrm{OFF}=2\,\mathrm{mV}$ je torej potrebnih približno $2,02\,\mathrm{V}$.
+
+Napetost $U_\mathrm{komp}$ dobimo s potenciometrom $10\,\mathrm{k}\Omega$, ki ga priključimo med $U_\mathrm{CC}$ in $U_\mathrm{EE}$, drsnik pa vežemo na $R_3$. Pri napajanju $\pm15\,\mathrm{V}$ lahko tako na izhodu popravimo napako za največ $\pm15\,\mathrm{V}\cdot R_2/R_3=\pm1,5\,\mathrm{V}$, kar preračunano na vhod pomeni približno $\pm15\,\mathrm{mV}$. Upornost potenciometra, gledano z drsnika, je največ $2,5\,\mathrm{k}\Omega$. To je veliko manj kot $R_3$, zato na enačbe skoraj ne vpliva. Večje območje dosežemo z manjšim $R_3$, finejšo nastavitev pa z večjim.
+
+**Simulacija.** V invertirajočem seštevalniku z $R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$ in $R_3=1\,\mathrm{M}\Omega$ primerjamo LM741 in OPA177 (@fig:komp-premik-shema). Napetost na drsniku potenciometra nadomestimo z nastavljivim virom $U_\mathrm{komp}$ ter ga spreminjamo od $-2\,\mathrm{V}$ do $+2\,\mathrm{V}$. Pri $U_\mathrm{vh}=0$ opazujemo izhodno napako (@fig:komp-premik-sim). Obe premici imata naklon približno $-100\,\mathrm{mV/V}$, kar je enako $-R_2/R_3$ v enačbi @eq:kompenzacija-premik. Pri LM741 je napaka brez kompenzacije $111,2\,\mathrm{mV}$, izniči pa jo $U_\mathrm{komp}\approx1,11\,\mathrm{V}$. To ustreza enačbi @eq:ukomp pri modelirani vrednosti $U_\mathrm{OFF}\approx1,1\,\mathrm{mV}$. Pri OPA177 je napaka brez kompenzacije le $0,10\,\mathrm{mV}$ in jo izniči $U_\mathrm{komp}\approx1\,\mathrm{mV}$, torej praktično nič. OPA177 kompenzacije zato ne potrebuje. Projekt: [425b_Kompenzacija_napetostnega_premika](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/425b_Kompenzacija_napetostnega_premika/425b_Kompenzacija_napetostnega_premika.kicad_pro).
+
+<!-- KiCAD SHEMA: Dva invertirajoča seštevalnika (LM741 in OPA177): R_1 = 1 kΩ od U_vh, R_3 = 1 MΩ od U_komp v seštevalno točko, R_2 = 100 kΩ v povratni vezi, neinvertirajoči vhod na GND. Vir U_komp nadomešča drsnik potenciometra. Analiza .dc nad virom U_komp. -->
+![Kompenzacija napetostnega premika z invertirajočim seštevalnikom: $U_\mathrm{komp}$ prek upora $R_3$ v sumacijsko točko.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/425b_Kompenzacija_napetostnega_premika/425b_Kompenzacija_napetostnega_premika.png){#fig:komp-premik-shema}
+
+![Izhodna napaka pri $U_\mathrm{vh}=0$ v odvisnosti od napetosti $U_\mathrm{komp}$ za LM741 in OPA177.](./circ/4.2_Kompenzacija_napetostnega_premika_in_mirovnega_toka/425b_Kompenzacija_napetostnega_premika/425b_Kompenzacija_napetostnega_premika_rezultat.png){#fig:komp-premik-sim}
+
+Kompenzacija napetostnega premika, po katerem koli od obeh načinov, velja le za določeno temperaturo in napajalno napetost. Če se OO segreje, se napetostni premik nekoliko spremeni (temperaturno lezenje) in kompenzacija ne izniči več popolnoma. Pri LM741 je lezenje večje, pri OPA177 pa je tudi sam premik majhen in lezenje zelo majhno (približno $0,1\,\mu\mathrm{V/^\circ C}$). Zato je za natančne enosmerne meritve primernejši OO z majhnim premikom kot kompenzacija slabega.
+
+### Praktični preizkus in vprašanja
+
+Preizkus izvedemo po enakem vrstnem redu na prototipni ploščici z OO LM741 in napajanjem $\pm15\,\mathrm{V}$.
+
+1. Sestavimo sistem z ojačanjem $-100$ ($R_1=1\,\mathrm{k}\Omega$, $R_2=100\,\mathrm{k}\Omega$), vhod priključimo na ničelni napetostni potencial in izmerimo izhodno napetost.
+2. Upora zamenjamo z $10\,\mathrm{k}\Omega$ in $1\,\mathrm{M}\Omega$ ter meritev ponovimo. Iz spremembe presodimo, kolikšen del napake povzroča mirovni tok.
+3. Pri večjih uporih na neinvertirajoči vhod dodamo $R_\mathrm{k}=9,1\,\mathrm{k}\Omega$ in primerjamo izhodno napetost pred in po tem.
+4. Vrnemo se na manjša upora in presodimo, ali je $R_\mathrm{k}$ potreben. Nato med sponki 1 in 5 priključimo potenciometer $10\,\mathrm{k}\Omega$ z drsnikom na $U_\mathrm{EE}$ in izhod nastavimo na $0\,\mathrm{V}$. Zabeležimo, kje stoji drsnik, in preizkus ponovimo z drugim primerkom LM741.
+5. OO nekaj minut segrevamo s sušilcem za lase in opazujemo, kako se izhod premakne.
+
+**Vprašanja**
+
+1. Zakaj se mirovnega toka lotimo pred napetostnim premikom?
+2. Zakaj upor $R_\mathrm{k}$ na neinvertirajočem vhodu zmanjša napako zaradi vhodnega toka?
+3. Zakaj z $R_\mathrm{k}=R_1\parallel R_2$ napake zaradi vhodnega toka ne moremo popolnoma odpraviti?
+4. Zakaj se pri premiku drsnika potenciometra med sponkama 1 in 5 spremeni izhodna napetost, čeprav je vhodna napetost ves čas nič?
+5. Zakaj kompenzacija napetostnega premika ne odpravi temperaturnega lezenja?
+6. OO ima $U_\mathrm{OFF}=3\,\mathrm{mV}$ in $I_\mathrm{B}=20\,\mathrm{nA}$, sistem pa $R_1=10\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$. Izračunajte mejno upornost $R_\mathrm{m}$ in oba prispevka k izhodni napaki. Ali je upor $R_\mathrm{k}$ smiseln?
+7. V invertirajočem sistemu je $R_1=22\,\mathrm{k}\Omega$ in $R_2=220\,\mathrm{k}\Omega$. Izračunajte upornost $R_\mathrm{k}$ za kompenzacijo mirovnega toka.
+8. Za $R_2=100\,\mathrm{k}\Omega$ sta vhodna toka $I_\mathrm{B+}=90\,\mathrm{nA}$ in $I_\mathrm{B-}=110\,\mathrm{nA}$. Izračunajte izhodno napako pri $U_\mathrm{vh}=0$ brez $R_\mathrm{k}$ in z $R_\mathrm{k}=R_1\parallel R_2$. Napetostni premik zanemarite.
+9. OO ima $U_\mathrm{OFF}=3\,\mathrm{mV}$, sistem $R_1=1\,\mathrm{k}\Omega$ in $R_2=100\,\mathrm{k}\Omega$. Napako kompenziramo z invertirajočim seštevalnikom z $R_3=1\,\mathrm{M}\Omega$. Izračunajte izhodno napako pri $U_\mathrm{vh}=0$ in $U_\mathrm{komp}=0$ ter napetost $U_\mathrm{komp}$, ki jo izniči. Vhodni tok zanemarite.
+
+> **Rešitve številčnih nalog 6 do 9**
+>
+> 6. $R_\mathrm{m}=3\,\mathrm{mV}/20\,\mathrm{nA}=150\,\mathrm{k}\Omega$, upornost $R_1\parallel R_2=9,09\,\mathrm{k}\Omega$ pa je veliko manjša. Premik na izhodu prispeva $11\cdot3\,\mathrm{mV}=33\,\mathrm{mV}$, mirovni tok pa $100\,\mathrm{k}\Omega\cdot20\,\mathrm{nA}=2\,\mathrm{mV}$. Prevladuje premik, zato upor $R_\mathrm{k}$ praviloma ni potreben; preostanek izniči že nastavljiva kompenzacija.
+> 7. $R_\mathrm{k}=R_1\parallel R_2=22\,\mathrm{k}\Omega\cdot220\,\mathrm{k}\Omega/242\,\mathrm{k}\Omega=20\,\mathrm{k}\Omega$.
+> 8. Brez $R_\mathrm{k}$ je napaka $R_2I_\mathrm{B-}=100\,\mathrm{k}\Omega\cdot110\,\mathrm{nA}=11\,\mathrm{mV}$. Z $R_\mathrm{k}=R_1\parallel R_2$ je napaka $R_2(I_\mathrm{B-}-I_\mathrm{B+})=100\,\mathrm{k}\Omega\cdot20\,\mathrm{nA}=2\,\mathrm{mV}$.
+> 9. Napaka pri $U_\mathrm{komp}=0$ je $(1+R_2/R_1+R_2/R_3)U_\mathrm{OFF}=101,1\cdot3\,\mathrm{mV}\approx303\,\mathrm{mV}$. Izniči jo $U_\mathrm{komp}=(1+R_3/R_2+R_3/R_1)U_\mathrm{OFF}=1011\cdot3\,\mathrm{mV}\approx3,03\,\mathrm{V}$.
+
+<!--
+REŠITVE (kvalitativna vprašanja 1 do 5)
+
+1. Upor $R_\mathrm{k}$ spremeni napako na izhodu, zato bi po njegovem dodajanju morali nastavljivo kompenzacijo nastaviti znova. Nastavljiva kompenzacija na koncu izniči vsoto vseh preostalih napak, $R_\mathrm{k}$ pa sledi tudi skupnim spremembam vhodnih tokov.
+2. Tok $I_\mathrm{B+}$ ustvari na $R_\mathrm{k}$ napetost, ki jo povratna vez prenese tudi na invertirajoči vhod. Tam ustvari tok skozi $R_1$ in $R_2$, ki je nasproten toku $I_\mathrm{B-}$, zato se oba učinka odštejeta.
+3. Vhodna toka $I_\mathrm{B+}$ in $I_\mathrm{B-}$ nista povsem enaka. Ostane razlika $I_\mathrm{OS}$, ki na izhodu ustvari napako $R_2I_\mathrm{OS}$. Ta se razlikuje od primerka do primerka in se spreminja s temperaturo.
+4. Potenciometer spremeni upornosti, priključene na obe polovici vhodne stopnje, in s tem razmerje njunih tokov. To neravnovesje deluje enako kot napetost med vhodoma, zato se ojača do izhoda.
+5. Kompenzacijo nastavimo pri eni temperaturi, napetostni premik pa se s temperaturo spreminja. Pri drugi temperaturi je $U_\mathrm{OFF}$ drugačen, zato izhod ni več nič.
+-->

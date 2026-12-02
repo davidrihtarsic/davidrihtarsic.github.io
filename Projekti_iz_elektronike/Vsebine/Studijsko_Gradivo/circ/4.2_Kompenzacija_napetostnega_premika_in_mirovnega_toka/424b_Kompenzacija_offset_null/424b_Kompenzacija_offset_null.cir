@@ -1,0 +1,31 @@
+.title Offset null compensation of LM741 (inverting amplifier, gain -100)
+.include "LM741_TR.lib"
+V1 Uvh 0 DC 0
+V2 VCC15 0 DC 15
+V3 0 VEE15 DC 15
+R1 Uvh nin 1k
+R2 nin Uizh 100k
+* LM741_TR pins: IN+(3) IN-(2) V+(7) V-(4) OUT(6) OS1(1) OS5(5)
+XU1 0 nin VCC15 VEE15 Uizh os1 os5 LM741_TR
+* potentiometer P = 10 kohm between pins 1 and 5 (wiper on VEE) as two resistors;
+* change only R_P1 (10 ... 9990 ohm), R_P2 follows
+.param R_P1=5k
+.param R_P2={10k-R_P1}
+RP1 os1 VEE15 {R_P1}
+RP2 os5 VEE15 {R_P2}
+* Zagon: ngspice -b 424b_Kompenzacija_offset_null.cir  (.spiceinit v isti mapi nastavi set ngbehavior=ps)
+.control
+let k = 0
+while k le 100
+  let ra = 10 + 99.8 * k
+  let rb = 10000 - ra
+  alter RP1 = $&ra
+  alter RP2 = $&rb
+  op
+  let uizh = v(Uizh)
+  echo DATA $&ra $&uizh
+  setplot const
+  let k = k + 1
+end
+.endc
+.end

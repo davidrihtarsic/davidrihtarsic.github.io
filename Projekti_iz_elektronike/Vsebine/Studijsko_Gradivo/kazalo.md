@@ -99,10 +99,14 @@ druge ravni pa so shranjena v samostojnih datotekah.
     - Napetostni premik in njegova kompenzacija (offset null, invertirajoči seštevalnik)
 
   - [4.3 Digitalno programirljivi ojačevalni sistemi](./4.3_Digitalno_programirljivi_ojačevalni_sistemi.md)
+    - Od potenciometra do digitalnega potenciometra in programirljivega ojačevalnika
+    - Analogno stikalo
+    - Invertirajoči in neinvertirajoči programirljivi ojačevalni sistem
 
-  - [4.4 Diferencialni ojačevalniki](./4.4_Diferencialni_ojačevalniki.md)
-    - Osnovni diferencialni ojačevalnik
-    - Instrumentacijski ojačevalnik s tremi operacijskimi ojačevalniki
+  - [4.4 Diferenčni ojačevalniki](./4.4_Diferenčni_ojačevalniki.md)
+    - Zakaj merimo razliko
+    - Osnovni in elektrometrski diferenčni ojačevalni sistem
+    - Instrumentacijski ojačevalnik s tremi OO in integrirani (INA128)
 
   - [4.5 Uporabna vezja z operacijskimi ojačevalniki](./4.5_Uporabna_vezja_z_operacijskimi_ojačevalniki.md)
     - Logaritemski ojačevalnik
