@@ -1,0 +1,79 @@
+<circuit version="2.0.0-" rev="261105" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Subcircuit" CircId="Uno-1" mainComp="false" Show_id="true" Show_Val="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="Arduino Uno" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Package="2- Logic Symbol">
+<mainCompProps MainCompId="mega328-109" Package="1- mega328_DIP" Frequency="16 MHz" ForceFreq="true" savePGM="false" Program="524_Stetje_v_mikrokrmilniku.hex" Auto_Load="true" saveEepr="true" MainMcu="true" SerialMon="-1" />
+</item>
+
+<item itemtype="Resistor" CircId="Resistor-2" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="136,32" rotation="0" hflip="1" vflip="1" label="Resistor-2" idLabPos="-16,-24" labelrot="0" valLabPos="-16,-18" valLabRot="0" Resistance="470 Ω" />
+
+<item itemtype="Led" CircId="Led-3" mainComp="false" Show_id="false" Show_Val="false" Pos="184,32" rotation="0" hflip="1" vflip="1" label="Led-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" Grounded="false" Threshold="1.8 V" MaxCurrent="8 mA" Resistance="0.6 Ω" />
+
+<item itemtype="TextComponent" CircId="TextComponent-6" mainComp="false" Show_id="false" Show_Val="false" Pos="224,24" rotation="0" hflip="1" vflip="1" label="TextComponent-6" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="10 _px" Fixed_Width="false" Text="bit 3 (D11)" />
+
+<item itemtype="Resistor" CircId="Resistor-7" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="136,64" rotation="0" hflip="1" vflip="1" label="Resistor-7" idLabPos="-16,-24" labelrot="0" valLabPos="-16,-18" valLabRot="0" Resistance="470 Ω" />
+
+<item itemtype="Led" CircId="Led-8" mainComp="false" Show_id="false" Show_Val="false" Pos="184,64" rotation="0" hflip="1" vflip="1" label="Led-8" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" Grounded="false" Threshold="1.8 V" MaxCurrent="8 mA" Resistance="0.6 Ω" />
+
+<item itemtype="TextComponent" CircId="TextComponent-11" mainComp="false" Show_id="false" Show_Val="false" Pos="224,56" rotation="0" hflip="1" vflip="1" label="TextComponent-11" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="10 _px" Fixed_Width="false" Text="bit 2 (D10)" />
+
+<item itemtype="Resistor" CircId="Resistor-12" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="136,96" rotation="0" hflip="1" vflip="1" label="Resistor-12" idLabPos="-16,-24" labelrot="0" valLabPos="-16,-18" valLabRot="0" Resistance="470 Ω" />
+
+<item itemtype="Led" CircId="Led-13" mainComp="false" Show_id="false" Show_Val="false" Pos="184,96" rotation="0" hflip="1" vflip="1" label="Led-13" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" Grounded="false" Threshold="1.8 V" MaxCurrent="8 mA" Resistance="0.6 Ω" />
+
+<item itemtype="TextComponent" CircId="TextComponent-16" mainComp="false" Show_id="false" Show_Val="false" Pos="224,88" rotation="0" hflip="1" vflip="1" label="TextComponent-16" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="10 _px" Fixed_Width="false" Text="bit 1 (D9)" />
+
+<item itemtype="Resistor" CircId="Resistor-17" mainComp="false" ShowProp="Resistance" Show_id="false" Show_Val="true" Pos="136,128" rotation="0" hflip="1" vflip="1" label="Resistor-17" idLabPos="-16,-24" labelrot="0" valLabPos="-16,-18" valLabRot="0" Resistance="470 Ω" />
+
+<item itemtype="Led" CircId="Led-18" mainComp="false" Show_id="false" Show_Val="false" Pos="184,128" rotation="0" hflip="1" vflip="1" label="Led-18" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Color="Red" Grounded="false" Threshold="1.8 V" MaxCurrent="8 mA" Resistance="0.6 Ω" />
+
+<item itemtype="TextComponent" CircId="TextComponent-21" mainComp="false" Show_id="false" Show_Val="false" Pos="224,120" rotation="0" hflip="1" vflip="1" label="TextComponent-21" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="10 _px" Fixed_Width="false" Text="bit 0 (D8)" />
+
+<item itemtype="Ground" CircId="Ground-31" mainComp="false" Show_id="false" Show_Val="false" Pos="216,160" rotation="0" hflip="1" vflip="1" label="Ground-31" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="Push" CircId="Push-33" mainComp="false" Show_id="false" Show_Val="false" Pos="120,184" rotation="0" hflip="1" vflip="1" label="Push-33" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" DT="false" Poles="1" />
+
+<item itemtype="Ground" CircId="Ground-35" mainComp="false" Show_id="false" Show_Val="false" Pos="160,216" rotation="0" hflip="1" vflip="1" label="Ground-35" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" />
+
+<item itemtype="TextComponent" CircId="TextComponent-37" mainComp="false" Show_id="false" Show_Val="false" Pos="98,204" rotation="0" hflip="1" vflip="1" label="TextComponent-37" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="impulzi" />
+
+<item itemtype="Node" CircId="Node-22" mainComp="false" Pos="216,64" />
+
+<item itemtype="Node" CircId="Node-23" mainComp="false" Pos="216,96" />
+
+<item itemtype="Node" CircId="Node-24" mainComp="false" Pos="216,128" />
+
+<item itemtype="Connector" uid="Connector-4" startpinid="Uno-1-11" endpinid="Resistor-2-lPin" pointList="56,72,72,72,72,32,120,32" />
+
+<item itemtype="Connector" uid="Connector-5" startpinid="Resistor-2-rPin" endpinid="Led-3-lPin" pointList="152,32,168,32" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Uno-1-10" endpinid="Resistor-7-lPin" pointList="56,80,88,80,88,64,120,64" />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="Resistor-7-rPin" endpinid="Led-8-lPin" pointList="152,64,168,64" />
+
+<item itemtype="Connector" uid="Connector-14" startpinid="Uno-1-9" endpinid="Resistor-12-lPin" pointList="56,88,88,88,88,96,120,96" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Resistor-12-rPin" endpinid="Led-13-lPin" pointList="152,96,168,96" />
+
+<item itemtype="Connector" uid="Connector-19" startpinid="Uno-1-8" endpinid="Resistor-17-lPin" pointList="56,96,72,96,72,128,120,128" />
+
+<item itemtype="Connector" uid="Connector-20" startpinid="Resistor-17-rPin" endpinid="Led-18-lPin" pointList="152,128,168,128" />
+
+<item itemtype="Connector" uid="Connector-25" startpinid="Led-3-rPin" endpinid="Node-22-0" pointList="200,32,216,32,216,64" />
+
+<item itemtype="Connector" uid="Connector-26" startpinid="Led-8-rPin" endpinid="Node-22-1" pointList="200,64,216,64" />
+
+<item itemtype="Connector" uid="Connector-27" startpinid="Led-13-rPin" endpinid="Node-23-0" pointList="200,96,216,96" />
+
+<item itemtype="Connector" uid="Connector-28" startpinid="Led-18-rPin" endpinid="Node-24-0" pointList="200,128,216,128" />
+
+<item itemtype="Connector" uid="Connector-29" startpinid="Node-22-2" endpinid="Node-23-1" pointList="216,64,216,96" />
+
+<item itemtype="Connector" uid="Connector-30" startpinid="Node-23-2" endpinid="Node-24-1" pointList="216,96,216,128" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="Node-24-2" endpinid="Ground-31-Gnd" pointList="216,128,216,144" />
+
+<item itemtype="Connector" uid="Connector-34" startpinid="Uno-1-5" endpinid="Push-33-pinP0" pointList="56,120,64,120,64,184,104,184" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="Push-33-switch0pinN" endpinid="Ground-35-Gnd" pointList="136,184,160,184,160,200" />
+
+</circuit>

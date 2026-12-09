@@ -114,17 +114,25 @@ druge ravni pa so shranjena v samostojnih datotekah.
 ## 5. Digitalna elektronika – sekvenčna vezja
 
 - [5.0 Digitalna elektronika – sekvenčna vezja](./5.0_DIGITALNA_ELEKTRONIKA-SEKVENČNA_VEZJA.md)
+  - Logična vrata (ponovitev)
+  - Kombinacijska in sekvenčna logika
+  - Logika v mikrokrmilniku
 
   - [5.1 Flip-flopi](./5.1_Flip-flopi.md)
-    - R-S flip-flop
-    - Sinhroni flip-flop
+    - RS flip-flop in alarm s pomnilnikom
+    - D zapah in D flip-flop
+    - T flip-flop in delilnik frekvence
+    - Pomnilnik v mikrokrmilniku
 
   - [5.2 Števniki](./5.2_Števniki.md)
-    - Asinhroni števniki
-    - Sinhroni števniki
+    - Asinhroni in sinhroni števnik
+    - Desetiški in integrirani števniki
+    - Štetje v mikrokrmilniku
 
   - [5.3 Pomnilni in pomikalni registri](./5.3_Pomnilni_in_pomikalni_registri.md)
-    - Pomikalni register
+    - Pomnilni in pomikalni register
+    - Integrirano vezje 74HC4094
+    - Pomikalni register in mikrokrmilnik
 
 ## 6. Uporaba mikrokrmilnikov
 

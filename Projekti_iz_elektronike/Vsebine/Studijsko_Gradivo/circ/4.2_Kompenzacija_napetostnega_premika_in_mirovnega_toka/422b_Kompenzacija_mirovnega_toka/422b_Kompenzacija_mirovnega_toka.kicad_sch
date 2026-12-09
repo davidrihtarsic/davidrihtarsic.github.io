@@ -984,7 +984,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text ".dc R3 1 2Meg 50k"
+	(text "/.dc R3 1 2Meg 50k"
 		(exclude_from_sim no)
 		(at 79.375 90.805 0)
 		(effects
@@ -994,6 +994,16 @@
 			(justify left)
 		)
 		(uuid "087e24d7-e2c8-4e73-b1bc-973f6eabbed8")
+	)
+	(text ".op"
+		(exclude_from_sim no)
+		(at 82.55 93.345 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+		)
+		(uuid "44be43bc-ec10-4ee9-ba2c-4edf777e21a4")
 	)
 	(text ".param Rk=500k"
 		(exclude_from_sim no)

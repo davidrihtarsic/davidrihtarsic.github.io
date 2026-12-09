@@ -1,0 +1,1 @@
+{"signal": [{"name": "CLK", "wave": "lp...l"}, {"name": "DATA", "wave": "1.01...", "phase": 0.5}, {}, {"name": "Q0", "wave": "0101.."}, {"name": "Q1", "wave": "0.101."}, {"name": "Q2", "wave": "0..10."}, {"name": "Q3", "wave": "0...1."}], "config": {"hscale": 2}}

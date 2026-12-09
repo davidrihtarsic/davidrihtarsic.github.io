@@ -1,0 +1,101 @@
+<circuit version="2.0.0-" rev="261208" stepSize="1000000" stepsPS="1000000" NLsteps="100000" reaStep="1000000" animate="0" anicurr="0" ansi="0" width="3200" height="2400" >
+
+<item itemtype="Fixed Voltage" CircId="Fixed Voltage-1" mainComp="false" Show_id="false" Show_Val="false" Pos="-96,48" rotation="0" hflip="1" vflip="1" label="Fixed Voltage-1" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Voltage="5 V" Small="false" Out="false" />
+
+<item itemtype="FlipFlopT" CircId="FlipFlopT-2" mainComp="false" Show_id="false" Show_Val="false" Pos="0,0" rotation="0" hflip="1" vflip="1" label="FlipFlopT-2" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " UseRS="false" Trigger="Clock" Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="FlipFlopT" CircId="FlipFlopT-3" mainComp="false" Show_id="false" Show_Val="false" Pos="144,0" rotation="0" hflip="1" vflip="1" label="FlipFlopT-3" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " UseRS="false" Trigger="Clock" Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="FlipFlopT" CircId="FlipFlopT-4" mainComp="false" Show_id="false" Show_Val="false" Pos="288,0" rotation="0" hflip="1" vflip="1" label="FlipFlopT-4" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " UseRS="false" Trigger="Clock" Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="FlipFlopT" CircId="FlipFlopT-5" mainComp="false" Show_id="false" Show_Val="false" Pos="432,0" rotation="0" hflip="1" vflip="1" label="FlipFlopT-5" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " UseRS="false" Trigger="Clock" Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="Rail" CircId="Rail-6" mainComp="false" ShowProp="Voltage" Show_id="false" Show_Val="true" Pos="-48,-24" rotation="90" hflip="1" vflip="1" label="Rail-6" idLabPos="-16,-24" labelrot="0" valLabPos="-12,6" valLabRot="-90" Voltage="5 V" />
+
+<item itemtype="And Gate" CircId="And Gate-18" mainComp="false" Show_id="false" Show_Val="false" Pos="224,0" rotation="0" hflip="1" vflip="1" label="And Gate-18" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Num_Inputs="2" Invert_Inputs="false" initHigh="false" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" Pullups="0 Ω" Open_Collector="false" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="And Gate" CircId="And Gate-19" mainComp="false" Show_id="false" Show_Val="false" Pos="368,0" rotation="0" hflip="1" vflip="1" label="And Gate-19" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" invertPins=" " Family="Custom" SupplyV="5 V" Input_High_V="2.5 V" Input_Low_V="2.5 V" Input_Imped="1000 MΩ" InPullups="0 Ω" Num_Inputs="2" Invert_Inputs="false" initHigh="false" Out_High_V="5 V" Out_Low_V="0 V" Out_Imped="40 Ω" Oen_Imped="1e+09 Ω" Pullups="0 Ω" Open_Collector="false" pd_n="1" Tpd_ps="10 ns" Tr_ps="3 ns" Tf_ps="4 ns" />
+
+<item itemtype="Probe" CircId="Probe-37" mainComp="false" Show_id="false" Show_Val="true" Pos="64,-24" rotation="-45" hflip="1" vflip="1" label="Probe-37" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="false" Pause="false" />
+
+<item itemtype="TextComponent" CircId="TextComponent-39" mainComp="false" Show_id="false" Show_Val="false" Pos="52,-62" rotation="0" hflip="1" vflip="1" label="TextComponent-39" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="Q0" />
+
+<item itemtype="Probe" CircId="Probe-40" mainComp="false" Show_id="false" Show_Val="true" Pos="200,-24" rotation="-45" hflip="1" vflip="1" label="Probe-40" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="false" Pause="false" />
+
+<item itemtype="TextComponent" CircId="TextComponent-42" mainComp="false" Show_id="false" Show_Val="false" Pos="188,-62" rotation="0" hflip="1" vflip="1" label="TextComponent-42" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="Q1" />
+
+<item itemtype="Probe" CircId="Probe-43" mainComp="false" Show_id="false" Show_Val="true" Pos="344,-24" rotation="-45" hflip="1" vflip="1" label="Probe-43" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="false" Pause="false" />
+
+<item itemtype="TextComponent" CircId="TextComponent-45" mainComp="false" Show_id="false" Show_Val="false" Pos="332,-62" rotation="0" hflip="1" vflip="1" label="TextComponent-45" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="Q2" />
+
+<item itemtype="Probe" CircId="Probe-46" mainComp="false" Show_id="false" Show_Val="true" Pos="488,-24" rotation="-45" hflip="1" vflip="1" label="Probe-46" idLabPos="16,-16" labelrot="45" valLabPos="16,0" valLabRot="45" ShowVolt="true" Threshold="2.5 V" Small="false" Pause="false" />
+
+<item itemtype="TextComponent" CircId="TextComponent-48" mainComp="false" Show_id="false" Show_Val="false" Pos="476,-62" rotation="0" hflip="1" vflip="1" label="TextComponent-48" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="Q3" />
+
+<item itemtype="TextComponent" CircId="TextComponent-49" mainComp="false" Show_id="false" Show_Val="false" Pos="-162,37" rotation="0" hflip="1" vflip="1" label="TextComponent-49" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Margin="2 _px" Border="0 _px" Color="#ffffff" Opacity="0" Font="Ubuntu" Font_Color="#000000" Font_Size="14 _px" Fixed_Width="false" Text="CLK" />
+
+<item itemtype="Node" CircId="Node-8" mainComp="false" Pos="-24,48" />
+
+<item itemtype="Node" CircId="Node-11" mainComp="false" Pos="120,48" />
+
+<item itemtype="Node" CircId="Node-14" mainComp="false" Pos="264,48" />
+
+<item itemtype="Node" CircId="Node-20" mainComp="false" Pos="48,0" />
+
+<item itemtype="Node" CircId="Node-21" mainComp="false" Pos="80,0" />
+
+<item itemtype="Node" CircId="Node-26" mainComp="false" Pos="184,0" />
+
+<item itemtype="Node" CircId="Node-29" mainComp="false" Pos="256,0" />
+
+<item itemtype="Node" CircId="Node-33" mainComp="false" Pos="328,0" />
+
+<item itemtype="Connector" uid="Connector-7" startpinid="Rail-6-outnod" endpinid="FlipFlopT-2-in0" pointList="-48,-8,-48,0,-16,0" />
+
+<item itemtype="Connector" uid="Connector-9" startpinid="Fixed Voltage-1-outnod" endpinid="Node-8-0" pointList="-80,48,-24,48" />
+
+<item itemtype="Connector" uid="Connector-10" startpinid="Node-8-1" endpinid="FlipFlopT-2-in3" pointList="-24,48,-24,8,-16,8" />
+
+<item itemtype="Connector" uid="Connector-12" startpinid="Node-8-2" endpinid="Node-11-0" pointList="-24,48,120,48" />
+
+<item itemtype="Connector" uid="Connector-13" startpinid="Node-11-1" endpinid="FlipFlopT-3-in3" pointList="120,48,120,8,128,8" />
+
+<item itemtype="Connector" uid="Connector-15" startpinid="Node-11-2" endpinid="Node-14-0" pointList="120,48,264,48" />
+
+<item itemtype="Connector" uid="Connector-16" startpinid="Node-14-1" endpinid="FlipFlopT-4-in3" pointList="264,48,264,8,272,8" />
+
+<item itemtype="Connector" uid="Connector-17" startpinid="Node-14-2" endpinid="FlipFlopT-5-in3" pointList="264,48,408,48,408,8,416,8" />
+
+<item itemtype="Connector" uid="Connector-22" startpinid="FlipFlopT-2-out0" endpinid="Node-20-0" pointList="24,0,48,0" />
+
+<item itemtype="Connector" uid="Connector-23" startpinid="Node-20-1" endpinid="Node-21-0" pointList="48,0,80,0" />
+
+<item itemtype="Connector" uid="Connector-24" startpinid="Node-21-1" endpinid="FlipFlopT-3-in0" pointList="80,0,128,0" />
+
+<item itemtype="Connector" uid="Connector-25" startpinid="Node-21-2" endpinid="And Gate-18-in0" pointList="80,0,80,32,196,32,196,-4,208,-4" />
+
+<item itemtype="Connector" uid="Connector-27" startpinid="FlipFlopT-3-out0" endpinid="Node-26-0" pointList="168,0,184,0" />
+
+<item itemtype="Connector" uid="Connector-28" startpinid="Node-26-1" endpinid="And Gate-18-in1" pointList="184,0,184,4,208,4" />
+
+<item itemtype="Connector" uid="Connector-30" startpinid="And Gate-18-out" endpinid="Node-29-0" pointList="240,0,256,0" />
+
+<item itemtype="Connector" uid="Connector-31" startpinid="Node-29-1" endpinid="FlipFlopT-4-in0" pointList="256,0,272,0" />
+
+<item itemtype="Connector" uid="Connector-32" startpinid="Node-29-2" endpinid="And Gate-19-in0" pointList="256,0,256,24,340,24,340,-4,352,-4" />
+
+<item itemtype="Connector" uid="Connector-34" startpinid="FlipFlopT-4-out0" endpinid="Node-33-0" pointList="312,0,328,0" />
+
+<item itemtype="Connector" uid="Connector-35" startpinid="Node-33-1" endpinid="And Gate-19-in1" pointList="328,0,328,4,352,4" />
+
+<item itemtype="Connector" uid="Connector-36" startpinid="And Gate-19-out" endpinid="FlipFlopT-5-in0" pointList="384,0,416,0" />
+
+<item itemtype="Connector" uid="Connector-38" startpinid="Node-20-2" endpinid="Probe-37-inpin" pointList="48,0,48,-8" />
+
+<item itemtype="Connector" uid="Connector-41" startpinid="Node-26-2" endpinid="Probe-40-inpin" pointList="184,0,184,-8" />
+
+<item itemtype="Connector" uid="Connector-44" startpinid="Node-33-2" endpinid="Probe-43-inpin" pointList="328,0,328,-8" />
+
+<item itemtype="Connector" uid="Connector-47" startpinid="FlipFlopT-5-out0" endpinid="Probe-46-inpin" pointList="456,0,472,0,472,-8" />
+
+</circuit>
